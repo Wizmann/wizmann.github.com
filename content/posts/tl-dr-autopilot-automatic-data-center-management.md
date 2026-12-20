@@ -10,66 +10,44 @@ aliases:
   - "/tl-dr-autopilot-automatic-data-center-management.html"
 ---
 
-- ## TL;DR
-	- Autopilot是微软用来自动化运营大规模网络服务的基础架构
-	- 其设计核心是Device Manager，一个基于Paxos的强一致性分布式状态机，用来保存整个系统的“实际真相”（ground truth），并且根据整个系统的状态确定下一步的行动
-	- 其它子模块通过与Device Manager通信，在“最终一致性”模型下获取系统信息并执行命令，确保更新可能不是即时的，但最终会在系统中传播
-- ## 概述：
-	- 微软运营大规模网络服务，需要可靠的数据中心自动管理​​
-	- 为了降低数据中心的运营和资本支出而设计​​
-	- 负责自动化软件配置和部署、系统监控，以及执行修复操作来处理软件和硬件的故障
-	- 微观的策略则交由各个应用程序来确定。例如，确定哪些计算机应运行哪些软件，或者精确地定义和检测需要修复的故障
-- ## 设计原则：
-	- 基于大规模“商品级计算机系统”的经济性和不可靠性，Autopilot采用容错和简化设计​​
-	- 容错设计：非拜占庭式故障模型，解决数据中心的控制环境问题
-		- “非拜占庭式故障模型”假设系统中的错误不是恶意或欺诈性的。在这种模型中，系统的故障被认为是由于一些常规原因，如硬件故障、软件缺陷或网络问题
-	- 简化设计：
-		- 强调简单性和容错性
-		- 在构建大型的可靠、可维护系统时，常常选择简单设计而非更高效或看似更优雅但更复杂的解决案。
-- ## 系统概览：
-	- Autopilot分为多个组件
-		- ![image.png](https://github.com/Wizmann/assets/blob/master/wizmann-pic/image_1703238379499_0.png?raw=true)
-	- 平衡弱一致性和强一致性之间的抉择
-		- 弱一致性：增强可用性
-		- 强一致性：简化设计
-	- Device Manager - 状态和逻辑管理
-		- 所有关于系统应处于的“实际真相”（ground truth）状态以及更新这一状态的逻辑，都保存在一个称为 Device Manager 的强一致性状态机中，通常分布在5至10台计算机上
-		- 使用 Paxos 算法实现副本间的一致性，同时通过批处理更新以平衡延迟和吞吐量
-	- Device Manager与“卫星服务”
-		- “卫星服务”在发现 Device Manager 状态需要时，惰性地向自身或其客户端的同步信息
-		- 如果“卫星服务”发现集群中的故障或不一致，它不会尝试纠正，而是将问题报告给 Device Manager
-			- Autopilot会综合这些信息做出下一步决定
-		- 当 Device Manager 更新其状态时，会通知“卫星服务”。“卫星服务”也会通过心跳信息尝试拉取最新的状态。简化设计的同时，并且保证最终一致性/正确性。
-- ## 底层服务：
-	- 使用稳定的Windows Server操作系统镜像，包含Autopilot配置文件和服务​​
-	- 配置服务（Provisioning）包括DHCP和网络引导，不断扫描网络中新接入的计算机​​
-		- 通过Device Manager提供的信息来决定需要运行的操作系统及二进制程序
-	- 应用部署
-		- 定义不同机器类型，存储不同配置文件和应用二进制文件​​
-		- 部署新代码时，以Scale unit为单位更新/回滚各机器类型的配置​​
-- ## 自动修复服务
-	- 使用最小化的故障检测和恢复模型，以节点或交换机为单位，不处理特定进程的错误
-		- 只包括Reboot / ReImage / Replace 三种操作
-		- Autopilot无需对错误归因，也不需要相关的错误处理逻辑
-	- 用看门狗进行故障报告​​，检测特定的属性，并上报给Device Manager
-	- Device Manager作为一个集中式程序，控制机器的自动修复，并且控制同时进行修复机器的数量
-	- ![image.png](https://github.com/Wizmann/assets/blob/master/wizmann-pic/image_1703254394216_0.png?raw=true)
-- ## 监控服务：
-	- 记录性能计数器和日志，收集服务形成分布式集合和聚合树​​
-- ## 案例研究 - IndexServing：
-	- 介绍Windows Live Search如何与Autopilot交互，保持高可用性​​
-	- 对于需要高可用性和低延迟的面向客户服务的应用程序，需要在基础的 Autopilot 组件之上增加定制的容错层
-		- 使用Load balancer和定制的监控服务来探测失效的或者慢速的节点，并且将结论上报到Autopilot
-- ## 经验与教训：
-	- 对于关键的配置文件，进行checksum检查是必须的
-		- 避免人工失误（例如部署因Debug而临时修改的配置）或者其它意外问题
-	- 网络是不可靠的
-		- TCP/IP的checksum非常弱，所以需要应用层面的额外检查
-		- 网络硬件经常翻转数据流中的bit位，导致大量的重试或者未被网络层检测到的数据错误
-	- 一些节点偶尔会运行的异常慢，但是并不会停止工作。这种问题与“失败停止错误”一样需要被及时检测到
-	- 节流与负荷削减对于自动化系统非常重要
-		- 失效检测模块需要有效的区分节点失效与节点过载的区别
-		- 简单的移除节点可能会导致级联式的失效，进而使整个系统失效
-- [论文](https://www.semanticscholar.org/paper/Autopilot%3A-automatic-data-center-management-Isard/a531d33efc600a8770316db71dc06a7599f9547a)
+## 概述
 
-<div class="alert alert-info" role="alert">本文大（划掉）部分内容由ChatGPT4生成</div>
+Autopilot是微软用于运营大规模网络服务的数据中心自动化基础架构，目标是降低运营和资本支出。它负责软件配置和部署、系统监控，以及软件和硬件故障的修复；具体策略则由应用决定，例如哪些机器运行哪些软件，以及如何定义和检测需要修复的故障。
+
+数据中心使用大量商品级计算机，故障是常态。Autopilot采用非拜占庭故障模型，处理硬件故障、软件缺陷和网络问题等常规故障；设计上也倾向于简单、容错的方案，以便维护大型系统。
+
+## 系统概览
+
+![image.png](https://github.com/Wizmann/assets/blob/master/wizmann-pic/image_1703238379499_0.png?raw=true)
+
+Autopilot在强一致性和弱一致性之间做了区分：前者简化状态管理，后者有利于可用性。Device Manager是强一致性分布式状态机，保存系统应处于的状态（ground truth）以及更新状态的逻辑，通常部署在5至10台计算机上。副本之间使用Paxos达成一致，并通过批处理更新平衡延迟和吞吐量。
+
+其他组件作为“卫星服务”，按需惰性同步Device Manager的状态。卫星服务发现故障或不一致时，将问题报告给Device Manager，由后者综合信息决定下一步行动。Device Manager更新状态后会通知卫星服务，后者也会通过心跳拉取最新状态。更新不一定立即传播，但系统会最终达到一致。
+
+## 底层服务
+
+机器使用稳定的Windows Server镜像，其中包含Autopilot配置文件和服务。Provisioning服务通过DHCP和网络引导发现新接入的机器，再根据Device Manager的信息决定要运行的操作系统和二进制程序。
+
+应用部署按机器类型保存配置文件和应用二进制文件。部署新代码时，以Scale unit为单位更新或回滚各机器类型的配置。
+
+## 自动修复
+
+自动修复采用较小的故障检测和恢复模型，以节点或交换机为单位，不处理特定进程的错误。修复操作只有Reboot、ReImage和Replace三种，因此Autopilot不需要对错误归因，也不需要为各种原因编写对应的处理逻辑。
+
+看门狗检测指定属性并向Device Manager报告故障。Device Manager集中控制自动修复，也限制同时进行修复的机器数量。
+
+![image.png](https://github.com/Wizmann/assets/blob/master/wizmann-pic/image_1703254394216_0.png?raw=true)
+
+## 监控与IndexServing
+
+监控服务记录性能计数器和日志，收集服务组成分布式集合和聚合树。
+
+论文以Windows Live Search的IndexServing为例，介绍应用如何与Autopilot配合保持高可用。面向用户的服务有高可用和低延迟要求，因此还需要在基础组件之上增加定制的容错层：使用load balancer和定制监控服务探测失效或运行缓慢的节点，并将结果报告给Autopilot。
+
+## 经验
+
+关键配置文件需要做checksum检查，避免人工失误（例如部署了调试时临时修改的配置）和其他意外。网络同样不可靠：TCP/IP checksum较弱，需要应用层的额外检查；网络硬件翻转数据流中的bit也可能导致大量重试，或者产生未被网络层检测到的数据错误。
+
+节点有时不会停止工作，只是运行得异常缓慢，这和失败停止故障一样需要及时检测。自动化系统还需要节流和负荷削减：故障检测要区分节点失效与过载，简单地移除节点可能引发级联故障，最终影响整个系统。
+
+[论文：Autopilot: automatic data center management](https://www.semanticscholar.org/paper/Autopilot%3A-automatic-data-center-management-Isard/a531d33efc600a8770316db71dc06a7599f9547a)

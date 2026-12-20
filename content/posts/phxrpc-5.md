@@ -77,7 +77,7 @@ aliases:
 
 整体的工作流可以参考下图。
 
-![image](http://7lrx26.com1.z0.glb.clouddn.com/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202016-10-16%2021.33.48.png)
+![image](https://github.com/Wizmann/assets/raw/master/wizmann-pic/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202016-10-16%2021.33.48.png)
 
 ### UThreadPoll(2) - 边缘触发和水平触发
 
@@ -128,7 +128,7 @@ void UThreadWait(UThreadSocket_t & socket, int timeout_ms) {
 
 然后因为在行文中，可能追求了过多的逗比感，对原代码调侃了几句。并没有什么恶意，如果哪里说的不对，欢迎拍砖。
 
-![image](http://7lrx26.com1.z0.glb.clouddn.com/IMG_20161017_012107.jpg)
+![image](https://github.com/Wizmann/assets/raw/master/wizmann-pic/IMG_20161017_012107.jpg)
 
 佛祖保佑，永无Bug。
 

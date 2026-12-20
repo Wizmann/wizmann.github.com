@@ -9,11 +9,11 @@ aliases:
   - "/press-pad-3d-model.html"
 ---
 
-这是一款我用3D打印制作的小巧解压玩具，造型为柔和的三角形，中间布满可以按压的小圆点，简单又有趣。适合在工作或学习时用来放松，也适合小朋友玩耍。
+这是我设计并打印的一个小解压玩具，外形是圆角三角形，上面有一排排可以按压的小圆点。
 
 我使用的是PLA材料，手感偏硬。如果用TPU等柔性材料打印，可能会更接近硅胶的感觉，但我还没有实际尝试。
 
-This is a small fidget toy I designed and 3D printed. The soft triangular shape with pressable dots makes it a fun and relaxing little tool—great for work, study breaks, or as a toy for kids.
+This is a small fidget toy I designed and 3D printed, with a rounded triangular shape and rows of pressable dots.
 
 I printed it using PLA, which feels firm. Flexible materials like TPU might give a more silicone-like feel, though I haven’t tested that yet.
 

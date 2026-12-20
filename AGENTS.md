@@ -7,7 +7,8 @@ This repository is Wizmann's personal blog (`https://wizmann.top/`), built with 
 1. **Never edit files inside `themes/anubis2/`**. All customization must stay in `hugo.toml` or `assets/css/custom.css`.
 2. **Never delete historical `aliases`** on migrated posts; they preserve legacy `/<slug>.html` URLs.
 3. **Keep `draft: true` on unfinished posts**; production builds exclude drafts.
-4. **Always verify with Hugo before committing**:
+4. **Fact-check before publishing**: Avoid introducing factual, mathematical, or code errors. If an original source itself has an error or dubious claim, verify it, explicitly point it out, and cite supporting evidence.
+5. **Always verify with Hugo before committing**:
    ```bash
    hugo --gc --minify
    ```
@@ -45,3 +46,49 @@ summary: ""        # Optional custom summary
 - Local preview (including drafts): `hugo server -D`
 - Production build check: `hugo --gc --minify`
 - Clone with theme submodule: `git submodule update --init --recursive`
+
+## Writing Style Guide (Wizmann Voice)
+
+All new posts and AI-assisted drafts/rewrites **must** follow Wizmann's authentic technical writing style (modeled on classic posts such as `paxos-raft-pecifica[0..2].md`, `azure-storage-made-simple.md`, `bw-tree.md`, `paper-wisckey.md`, `bbr-intro.md`, `raft-lab-mit-6.824.md`, and `cpp-type-erasure-and-std-function.md`).
+
+### Core Voice & Tone
+
+1. **Problem-first openings, no grandstanding**: Start directly with a concrete engineering observation, real measurement, paper/code context, or a plain analogy (e.g., comparing TCP vs UDP throughput on a cross-region link, or explaining Paxos via neighbors bidding on a parking spot). Never open with macro cliches like “在当今……快速发展的背景下” or “本文将深入剖析以下主题：……”.
+2. **Plain-spoken engineer prose ("白话技术")**: Write as if explaining an idea to a fellow engineer over coffee—direct, clear, and flowing in natural paragraphs with varied sentence length. Follow the rhythm: *intuition / concrete example → actual mechanism / code / math → mapping back to formal terminology*.
+3. **Keep English technical terms natural**: Retain standard English terms (`throughput`, `append-only`, `goodput`, `bloom filter`, `lock contention`, etc.) instead of forcing stiff translations; add brief Chinese glosses in parentheses only when genuinely helpful.
+4. **Independent judgment & restrained wit**: Show real engineering perspective. Use blockquotes `>` or brief parenthetical asides to express skepticism, caveats, or dry humor (e.g., questioning an assumption in a paper, noting “这里不展开”, “见仁见智”, “不要问我为什么知道”). Keep it dry and understated—avoid early-blog profanity, and avoid forced memes or preachy aphorisms.
+5. **Natural endings**: End when the technical point is done—a short practical takeaway, open question, or reference links is enough. Do not write textbook wrap-ups (“总而言之，通过本文你已经掌握了……”).
+
+### Structure & Formatting Rules
+
+- **Paragraphs over bullet walls**: Explain ideas in connected paragraphs. Use bullet/numbered lists only for genuine enumerations or step-by-step procedures.
+- **No bold-lead-in lists**: Avoid turning sections into `- **核心概念**：一句话解释` bullet templates. Limit **bold** strictly to genuine emphasis (at most 1–2 per section, never every sentence).
+- **No fake code blocks**: Use fenced code blocks only for real code, CLI commands, configs, wire formats, or clear ASCII state/structure diagrams—never wrap ordinary Chinese prose summaries or bullet points in ` ```text `.
+- **Minimal horizontal rules & zero decorative emojis**: Do not insert `---` between every heading. Do not use decorative emojis (`⚠️`, `✅`, `❌`, `👉`, `🔗`) as list bullets or section adornments.
+- **No Logseq outline artifacts**: Never nest headings inside bullet lists (`- ## 标题`).
+- **Simple headings**: Prefer plain, descriptive headings (`## 背景`, `## 读放大`, `## 实现`, `## 小结`) over clickbait/essayist parallel titles.
+
+### Anti-AI Blacklist (Strictly Avoid)
+
+- **Staccato one-sentence paragraphs**: Do not chop normal prose into dramatic single-sentence lines (`这不是文字游戏。\n\n错。\n\n它没有。`).
+- **Formulaic antithesis**: Avoid overusing “并非 A，而是 B / 不是 A，而是 B”, “表面上讲的是 X，实际上是 Y”, and “不仅……更……”.
+- **AI filler phrases**: Avoid “值得注意的是”, “总而言之”, “综上所述”, “换言之”, “一言以蔽之”, “本质上”, “核心在于”, “至关重要”, “显而易见”, “深入剖析”, “完美地/优雅地”.
+- **Blockquote aphorisms**: Do not sprinkle `> **一句话金句总结**` every few paragraphs. Reserve `>` for actual quotes, problem statements, or genuine author side-notes/critiques.
+- **Em-dash (`——`) overuse**: Use normal Chinese commas, periods, or parentheses instead of chaining `——` everywhere.
+
+### Fact-Checking & Source Verification
+
+1. **Zero casual errors**: Before publishing or finalizing a rewrite, verify technical claims against primary documentation, standards, or original papers—especially language/concurrency semantics (e.g., C++ standard, memory order, lock-free vs wait-free), hardware protocols (e.g., MESI, TSO), math derivations, complexity bounds, code snippets, and benchmark figures.
+2. **Never copy-paste source errors silently**: When summarizing a paper, talk, book, or video transcript, do not blindly repeat a mistake or ASR transcription typo.
+   - If the error is a clear typo/transcription bug (e.g., subtitle mishearing `HyDE` as `HIDE` or `Ragas` as `RaaS`), fix it directly.
+   - If the **original source itself** makes a factual mistake, overstates a claim, or uses a questionable assumption, verify against authoritative references, then **explicitly call it out in the post** (using a concise inline note or `>` aside) and **cite the supporting source(s)** (spec, paper, RFC, or official docs).
+3. **Division of labor with lower-tier models**: Lower-tier models may be used for prose polishing / de-AI rewriting, but the primary agent (or author) **must** perform technical fact-checking and final verification on every modified post.
+
+### De-AI Rewrite Workflow
+
+When rewriting or polishing AI-drafted posts:
+
+1. Preserve all technical accuracy, code snippets, math formulas, images, links, and front matter (`aliases`, `slug`, `date`).
+2. Perform a dedicated fact-check pass on technical claims, formulas, numbers, and code snippets (flagging and citing corrections when the original source itself is inaccurate).
+3. Remove AI-generation disclaimer banners (e.g., `本文由 ChatGPT4 / GPT5.5 生成`) only if the post has been substantively rewritten and fact-checked; keep source attributions (e.g., paper/talk links).
+4. After edits, always run `hugo --gc --minify` to verify the build succeeds cleanly.

@@ -13,9 +13,7 @@ aliases:
   - "/simple-cas-model-in-spin-promela.html"
 ---
 
-CAS（Compare-And-Swap）是一种在多线程编程中常用的数据同步方法，它通过比较和交换操作来保证数据的一致性。然而，在SPIN/Promela中没有直接的CAS对应实现。
-
-让我们来看一个例子。考虑以下Promela代码，它模拟了两个工作线程 worker0 和 worker1 使用CAS机制交替修改共享变量 x 的场景：
+Promela没有直接对应CAS（Compare-and-Swap）的指令，不过可以用`atomic`块把比较和修改放在同一个原子操作中。下面的模型有两个worker，分别尝试将共享变量`x`从0改为1，以及从1改为0。
 
 ```promela
 int x = 0;
@@ -60,22 +58,16 @@ init {
 ltl not_always_0 { [](running -> <>(x == 1)); };
 ```
 
+LTL属性`not_always_0`要求：`running`成立之后，任何时刻往后都能再次看到`x == 1`。直觉上两个worker会交替修改`x`，但模型的调度也可能一直不运行`worker0`，让`worker1`反复空转。这样的执行路径会使属性失败。
 
-从直观上理解，LTL表达式 not_always_0 应该被满足，因为 worker0 和 worker1 应该会交替执行，从而在未来的某个时刻使 x == 1 成立。
+验证时给SPIN的验证器加上`-f`，启用进程级的weak fairness：如果某个进程从某个时刻起持续可执行，它不能被永远忽略。这个模型中的worker循环始终可执行，因此弱公平性排除了其中一个worker永远得不到调度的路径。它是验证时对调度的假设，并不意味着现实中的线程调度必然满足该条件。
 
-然而，在SPIN的实际运行中，我们可能会遇到一个问题：如果 worker0 在任何点停止执行，worker1 就会陷入死循环，这种情况被称为“饥饿”（starvation）。
+生成、编译验证器，并启用acceptance cycle检查和弱公平性：
 
-为了解决这一问题，我们可以在SPIN中使用 -f 选项来保证弱公平性（weak fairness）。弱公平性意味着，如果一个可执行的动作在无限长的执行序列中有无限次的执行机会，那么它最终必须得到执行。这确保了即使一个动作暂时无法执行，它最终也会有机会执行。
-
-在这个模型中，应用弱公平性可以确保 worker0 和 worker1 最终都有机会交替执行。这使得模型能够模拟现实的多线程CPU执行场景，从而验证了LTL属性 not_always_0 的正确性。
-
-* 详细命令
 ```bash
 spin -a simple-cas.pml
+gcc -O2 -o pan pan.c
 ./pan -m10000 -a -f
 ```
 
-* 参考链接
-  * [Concise Promela Reference > Executing a Promela system](https://spinroot.com/spin/Man/Quick.html)
-
-<div class="alert alert-info" role="alert">本文大（划掉）部分内容由ChatGPT4生成</div>
+[参考：Concise Promela Reference > Executing a Promela system](https://spinroot.com/spin/Man/Quick.html)

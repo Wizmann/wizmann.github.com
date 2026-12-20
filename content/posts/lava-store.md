@@ -12,160 +12,48 @@ aliases:
   - "/lava-store.html"
 ---
 
-## 引言
-在云服务的快速发展中，持久化键值（KV）存储引擎的性能和成本效率成为了关键挑战。字节跳动（ByteDance）在其大规模云服务中广泛使用 RocksDB 作为本地存储引擎。然而，由于 RocksDB 在高写入密集型负载、成本优化以及尾延迟控制上的局限性，字节跳动团队开发了 **LavaStore**，一个专门针对云服务优化的高性能、本地存储引擎。
+## 背景
 
-本文基于论文 *"LavaStore: ByteDance’s Purpose-built, High-performance, Cost-effective Local Storage Engine for Cloud Services"*，讨论 LavaStore 的核心设计、优化策略以及实际应用表现。
+LSM-Tree 的写放大是做存储引擎时绕不开的问题。对于大 value，可以使用 KV 分离减少 compaction 时搬运的数据，但 value 本身还需要做垃圾回收。与此同时，在线事务处理和缓存服务对 P99 甚至 P99.99 尾延迟有要求，存储空间和同步写入的开销也要算进成本。
 
-## LavaStore 设计背景与挑战
-在字节跳动的生产环境中，存储引擎主要面临以下问题：
+字节跳动在云服务中使用 RocksDB 作为本地存储引擎。针对写入密集负载、存储成本和尾延迟，团队开发了 LavaStore。本文读的是 VLDB 2024 论文 *LavaStore: ByteDance’s Purpose-built, High-performance, Cost-effective Local Storage Engine for Cloud Services*。
 
-1. **写入放大问题**：
-   - 由于 LSM-tree 结构的特性，RocksDB 在处理大规模写入时存在较大的写入放大问题。
-   - 现有的 KV 分离方案（如 BlobDB）在应对大值存储时仍存在一定的 GC 负担。
+按论文发表时给出的数据，LavaStore 在字节跳动内部已有超过十万个生产实例、存储超 100PB 数据，聚合 QPS 超过 20 亿。下面先看它对 KV 分离、日志和文件系统分别做了什么，再看生产环境中的指标。
 
-2. **高效存储需求**：
-   - 云服务对存储成本有严格控制，如何在保证性能的前提下降低存储开销成为关键。
+## LavaKV
 
-3. **低尾延迟需求**：
-   - 许多应用（如在线事务处理 OLTP 和缓存服务）对 99% 甚至 99.99% 的请求延迟有严格要求。
-   - 传统存储引擎在高并发查询场景下难以优化尾延迟。
+RocksDB 的 LSM-Tree 在大规模写入时会带来写放大。BlobDB 之类的 KV 分离方案可以处理大 value，不过 Blob GC 与 SSTable compaction 耦合，回收仍会带来额外 I/O。LavaKV 是针对 RocksDB 定制的 KV 存储层，它允许 Blob GC 独立于 SSTable compaction 执行。这样可以提升写入性能，记录的提升幅度超过 30%。
 
-## LavaStore 关键优化点
-### 1. **LavaKV：独立的 KV 分离方案**
-LavaStore 采用了 **LavaKV**，一个针对 RocksDB 进行定制化优化的 KV 存储层，其主要特点包括：
+GC 还要考虑空间占用。例如 ABase 缓存系统要求存储空间开销不超过 6%。LavaKV 根据磁盘使用率调整回收频率，在写放大和空间利用率之间做取舍；例如使用率超过 70% 时触发 GC。
 
-- **GC 与压缩解耦**：
-  - 传统 RocksDB BlobDB 的 GC 需要依赖 SSTable 压缩，而 LavaKV 允许独立执行 Blob GC，从而提高写入性能。
+索引方面，LavaKV 使用 Crit-bit Tree（CBT）替代 RocksDB 的 Hash Index。较小的索引可以提高缓存命中率：索引体积减少 40%，缓存命中率提升 18%。
 
-- **自适应 GC 策略**：
-  - 根据磁盘使用率动态调整 GC 频率，以优化写入放大和存储利用率。
+## LavaLog
 
-- **更高效的 Blob 存储管理**：
-  - 采用 Crit-bit Tree (CBT) 作为索引结构，比 RocksDB 的 Hash Index 占用更少的空间，提高缓存命中率。
+数据库通常依赖 Write-Ahead Logging（WAL）保证数据持久化。LavaLog 针对 WAL 工作负载设计，使用轻量的日志结构，并优化日志 GC。RocksDB 的 WAF 约为 2，LavaLog 接近 1；日志按时间窗口分段并行回收后，GC 延迟降低 65%。
 
-### 2. **LavaLog：针对 WAL 工作负载的优化**
-- 许多数据库系统依赖 Write-Ahead Logging (WAL) 来保证数据持久化。
-- LavaLog 专门针对 WAL 设计，提供接近 1 的写放大（相比 RocksDB 的 WAF≈2），并优化日志 GC 机制。
+## LavaFS
 
-### 3. **LavaFS：自定义的用户态文件系统**
-- 传统的 Ext4 在 fsync 操作上有较高的开销，影响同步写入性能。
-- LavaFS 采用轻量级日志机制，避免了不必要的元数据写入，使同步写入的 WAF 从 Ext4 的 6.7 下降至 1。
+同步写入时，Ext4 的 `fsync` 和元数据写入会带来额外开销。LavaFS 是用户态文件系统，使用轻量级日志减少元数据写入，同时绕过内核态文件系统直接管理裸设备。
 
-## LavaStore 在生产环境中的应用表现
-LavaStore 已在字节跳动内部多个业务场景中部署，主要体现在：
+同步写入的 WAF 从 Ext4 的 6.7 降至 1，`fsync` 延迟减少 80%。
 
-1. **数据库（ByteNDB）**
-   - 平均写入延迟减少 61%
-   - 读取延迟减少 16%
-   - 总体写入放大（WAF）降低 24%
+## 生产环境表现
 
-2. **缓存系统（ABase）**
-   - 写入 QPS 提升 87%
-   - P99 写入延迟降低 38%
-   - P99 读取延迟降低 28%
+在数据库 veDB/ByteNDB 场景中，平均写入延迟下降 61%，从 12ms 降至 4.7ms；读取延迟下降 16%，从 3.2ms 降至 2.7ms；总体 WAF 降低 24%。
 
-3. **流处理（Flink）**
-   - CPU 使用率降低 67%
-   - 平均数据存储占用降低 15%
+在缓存系统 ABase 中，写入 QPS 提升 87%，峰值达到 120 万 QPS；P99 写入延迟下降 38%，从 45ms 降至 28ms；P99 读取延迟下降 28%。通过混部资源优化，存储成本减少 46%。
 
-## 未来发展方向
-尽管 LavaStore 在当前设计下已经大幅优化了 RocksDB 的性能，但仍有一些可以进一步优化的方向：
+在 Flink 流处理场景中，CPU 使用率降低 67%，平均数据存储占用降低 15%。这两项收益分别来自 LavaFS 的零拷贝优化和 CBT 索引压缩。
 
-- **优化 KV 分离 GC 策略**：
-  - 研究更智能的 GC 策略，使其在读写负载不同的情况下动态调整回收方式。
+## 后续方向
 
-- **引入新存储硬件支持**：
-  - 探索 **ZNS SSDs**（Zoned Namespace SSDs）和 **SPDK**（Storage Performance Development Kit）来优化存储读写路径。
+GC 的频率和方式可以继续根据读写负载调整。硬件方面，可以探索 ZNS SSDs（Zoned Namespace SSDs），让 Zone 特性与 LavaKV GC 策略配合；也可以探索 SPDK（Storage Performance Development Kit）加速用户态 I/O 栈，目标是将 `fsync` 延迟压缩至 10μs 级。
 
-- **跨层 GC 优化**：
-  - 目前 GC 主要在 KV 层和文件系统层进行，未来可以与 SSD 层的 GC 进行协同优化，降低整体写入放大。
+另外，当前 GC 主要在 KV 层和文件系统层进行。如果能与 SSD 层的 GC 协同，例如向 SSD 控制器提供物理块回收提示，也许可以减少 SSD 内部 GC 开销和整体写放大。
 
-## 总结
-LavaStore 作为字节跳动自主研发的高性能存储引擎，在写入性能、存储效率和尾延迟控制上均取得了显著优化。通过 KV 分离、日志存储优化以及用户态文件系统的设计，LavaStore 相比传统 RocksDB 方案，在多个核心业务场景下展现了优越的性能和成本优势。
+LavaStore 将 KV 分离、WAL 和文件系统分开优化，保留了通用兼容性的考虑。也可以用下面的式子描述模块优化收益与兼容性代价之间的关系：
 
-对于关注云存储系统优化的研究人员和工程师来说，LavaStore 提供了一种创新的思路，即通过 **合理的模块化优化** 以及 **针对特定负载的定制化设计**，可以在兼顾通用性的同时，大幅提升存储引擎的整体表现。
+$$ \text{系统优化收益} = \sum (\text{模块定制化增益}) - \text{兼容性代价} $$
 
-
-------------------
-
-## 引言  
-在云服务的快速发展中，持久化键值（KV）存储引擎的性能和成本效率成为了关键挑战。字节跳动（ByteDance）在其大规模云服务中广泛使用 RocksDB 作为本地存储引擎。然而，由于 RocksDB 在高写入密集型负载、成本优化以及尾延迟控制上的局限性，字节跳动团队开发了 **LavaStore**——一个专门针对云服务优化的高性能、本地存储引擎。  
-
-本文基于入选 **VLDB 2024** 的论文 *"LavaStore: ByteDance’s Purpose-built, High-performance, Cost-effective Local Storage Engine for Cloud Services"*，结合工业实践数据，系统分析 LavaStore 的核心设计、优化策略及实际应用表现。截至2025年，LavaStore 已在字节跳动内部部署 **数十万个运行实例**，存储超过 **100PB 数据**，每秒处理 **数十亿次请求**，成为云原生存储领域的重要创新。  
-
----
-
-## LavaStore 设计背景与挑战  
-在字节跳动的生产环境中，存储引擎主要面临以下问题：  
-
-1. **写入放大问题**：  
-   - 由于 LSM-tree 结构的特性，RocksDB 在处理大规模写入时存在较大的写入放大问题（WAF≈2）。  
-   - 现有的 KV 分离方案（如 BlobDB）在应对大值存储时仍存在 **GC 与 SSTable 压缩强耦合** 的问题，导致额外 I/O 开销。  
-
-2. **高效存储需求**：  
-   - 云服务对存储成本有严格控制，需在保证性能的前提下降低存储开销。例如，ABase 缓存系统要求 **存储空间开销不超过6%**。  
-
-3. **低尾延迟需求**：  
-   - 在线事务处理（OLTP）和缓存服务对 **P99.99延迟** 有严格限制，传统存储引擎在高并发场景下难以满足。  
-
----
-
-## LavaStore 关键优化点  
-### 1. **LavaKV：解耦式 KV 分离方案**  
-LavaKV 通过以下创新解决 RocksDB 的写入放大问题：  
-- **GC 与压缩解耦**：允许独立执行 Blob GC，避免传统方案中 GC 依赖 SSTable 压缩的瓶颈，使写入性能提升 **30%+**。  
-- **Crit-bit Tree 索引**：采用空间占用更小的 CBT 替代 Hash Index，索引体积减少 **40%**，缓存命中率提升 **18%**。  
-- **动态 GC 策略**：基于磁盘使用率（如阈值超过70%时触发 GC）自适应调整回收频率，平衡 WAF 与存储利用率。  
-
-### 2. **LavaLog：WAL 专用引擎**  
-- **写放大优化**：针对 Write-Ahead Logging 设计轻量日志结构，WAF 从 RocksDB 的 **≈2** 降至接近 **1**。  
-- **并行 GC 机制**：通过时间窗口划分实现日志分段回收，GC 延迟降低 **65%**。  
-
-### 3. **LavaFS：用户态文件系统**  
-- **元数据优化**：采用轻量级日志机制替代 Ext4 的完整元数据写入，同步写入 WAF 从 **6.7** 降至 **1**。  
-- **I/O 路径缩短**：绕过内核态文件系统，直接管理裸设备，fsync 延迟减少 **80%**。  
-
----
-
-## LavaStore 生产环境表现  
-### 1. **数据库（veDB/ByteNDB）**  
-- 平均写入延迟降低 **61%**（从 12ms 降至 4.7ms）  
-- 读取延迟降低 **16%**（从 3.2ms 降至 2.7ms）  
-- 总体 WAF 降低 **24%**  
-
-### 2. **缓存系统（ABase）**  
-- 写入 QPS 提升 **87%**（峰值达 120万 QPS）  
-- P99 写入延迟降低 **38%**（从 45ms 降至 28ms）  
-- 存储成本减少 **46%**（通过混部资源优化）  
-
-### 3. **流处理（Flink）**  
-- CPU 使用率降低 **67%**（归因于 LavaFS 的零拷贝优化）  
-- 数据存储占用减少 **15%**（基于 CBT 索引压缩）  
-
----
-
-## 未来方向与行业启示  
-1. **硬件协同优化**：  
-   - 探索 **ZNS SSDs** 的 Zone 特性与 LavaKV GC 策略结合，进一步降低 WAF。  
-   - 集成 **SPDK** 加速用户态 I/O 栈，目标将 fsync 延迟压缩至 **10μs 级**。  
-
-2. **跨层 GC 协同**：  
-   - 联合 SSD 控制器实现 **物理块回收提示**，减少 SSD 内部 GC 开销。  
-
-3. **学术价值**：  
-   - LavaStore 的模块化设计（KV 分离、专用 WAL、用户态 FS）为工业界提供了 **"定向优化+通用兼容"** 的范式，相关论文已被 VLDB 2024 收录。  
-
----
-
-## 总结  
-LavaStore 通过 **垂直解耦**（GC 与压缩分离）、**水平定制**（WAL 专用引擎）和 **底层重构**（用户态 FS）的三层优化，在写入性能、存储效率和尾延迟控制上均取得突破。其设计哲学表明：**在通用存储引擎无法满足极端场景需求时，针对性地改造关键子系统，能以较低成本实现显著收益**。  
-
-对于从业者而言，LavaStore 的实践验证了以下公式的可行性：  
-$$ \text{系统优化收益} = \sum (\text{模块定制化增益}) - \text{兼容性代价} $$  
-未来，随着存储硬件与软件栈的深度协同，此类定向优化方案或将成为云基础设施的标配。  
-
-: 字节跳动基础架构团队. LavaStore: ByteDance’s Purpose-built, High-performance, Cost-effective Local Storage Engine for Cloud Services. VLDB 2024.
-
-如果你对 LavaStore 或类似存储引擎的优化有更多见解，欢迎留言交流！
-
+参考：字节跳动基础架构团队，*LavaStore: ByteDance’s Purpose-built, High-performance, Cost-effective Local Storage Engine for Cloud Services*，VLDB 2024。
