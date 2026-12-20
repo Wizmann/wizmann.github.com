@@ -42,6 +42,9 @@ socialicons = [
   { id = "github", url = "https://github.com/wizmann" },
 ]
 
+[params.anubis2.services.disqus]
+shortname = "wizmann"
+
 [[menu.main]]
 identifier = "posts"
 name = "归档"
