@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="660" viewBox="0 0 1018 660" role="img" aria-label="图 6  娱乐向综合打分总览（满分 100，含 acquire 与 release P999、吞吐与公平性）">
+<style>
+svg {
+  --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --sec-bg:#f4f5f7;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#8e44ad;
+  --hi-bg:#d6f5ec; --hi-fg:#056a54; --hi-bd:#00b894;
+  --gd-bg:#e8f2fd; --gd-fg:#15539e;
+  --md-bg:#fff3e0; --md-fg:#9a5204;
+  --lo-bg:#fde8e8; --lo-fg:#a52222;
+}
+@media (prefers-color-scheme: dark) {
+  svg {
+    --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#2e2e2e; --sec-bg:#232323;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#b06ee6;
+    --hi-bg:#0d3b32; --hi-fg:#6ef0d3; --hi-bd:#00a888;
+    --gd-bg:#142b47; --gd-fg:#8cc4ff;
+    --md-bg:#3c2a12; --md-fg:#ffbe6b;
+    --lo-bg:#3f1b1e; --lo-fg:#ff8f96;
+  }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.colh { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+.sec { fill: var(--ink2); font-size: 11.5px; font-weight: 600; letter-spacing: 0.5px; }
+.rlabel { fill: var(--ink); font-size: 12.5px; }
+.rlabel-avg { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.score { font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.score-avg { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.subtag { font-size: 10px; opacity: 0.8; }
+.t-high rect { fill: var(--hi-bg); }
+.t-high text { fill: var(--hi-fg); }
+.t-good rect { fill: var(--gd-bg); }
+.t-good text { fill: var(--gd-fg); }
+.t-mid rect { fill: var(--md-bg); }
+.t-mid text { fill: var(--md-fg); }
+.t-low rect { fill: var(--lo-bg); }
+.t-low text { fill: var(--lo-fg); }
+.best rect { stroke: var(--hi-bd); stroke-width: 1.5; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1018" height="660" rx="8"/>
+<text class="title" x="24" y="32">图 6  娱乐向综合打分总览（满分 100）</text>
+<text class="sub" x="24" y="52">按 acquire P50/P99/P999、release P999（限流器不计）、吞吐与公平性等权平均；框线标出每行最高分，仅作倾向参考</text>
+<g class="t-high"><rect x="24" y="66" width="56" height="18" rx="4"/><text x="52" y="79" text-anchor="middle" style="font-size:10.5px;font-weight:600">95–100</text></g>
+<g class="t-good"><rect x="88" y="66" width="56" height="18" rx="4"/><text x="116" y="79" text-anchor="middle" style="font-size:10.5px;font-weight:600">85–94</text></g>
+<g class="t-mid"><rect x="152" y="66" width="56" height="18" rx="4"/><text x="180" y="79" text-anchor="middle" style="font-size:10.5px;font-weight:600">70–84</text></g>
+<g class="t-low"><rect x="216" y="66" width="56" height="18" rx="4"/><text x="244" y="79" text-anchor="middle" style="font-size:10.5px;font-weight:600">&lt; 70</text></g>
+<rect x="310" y="90" width="144" height="3" rx="1.5" fill="var(--s1)"/>
+<text class="colh" x="382" y="108" text-anchor="middle">Win32 Semaphore</text>
+<rect x="466" y="90" width="144" height="3" rx="1.5" fill="var(--s2)"/>
+<text class="colh" x="538" y="108" text-anchor="middle">CV + mutex</text>
+<rect x="622" y="90" width="164" height="3" rx="1.5" fill="var(--s3)"/>
+<text class="colh" x="704" y="108" text-anchor="middle">std::counting_semaphore</text>
+<rect x="798" y="90" width="174" height="3" rx="1.5" fill="var(--s4)"/>
+<text class="colh" x="885" y="108" text-anchor="middle">混合实现（饥饿阈值 1ms）</text>
+<line x1="24" y1="118" x2="994" y2="118" stroke="var(--grid)" stroke-width="1"/>
+<rect x="24" y="126" width="970" height="22" rx="4" fill="var(--sec-bg)"/>
+<text class="sec" x="34" y="141">日常场景</text>
+<text class="rlabel" x="32" y="174">低压力 pool · 16 线程</text>
+<g class="t-good"><rect x="314" y="157" width="136" height="26" rx="5"><title>低压力 pool · 16 线程 · Win32 Semaphore = 85</title></rect><text class="score" x="382" y="175" text-anchor="middle">85</text></g>
+<g class="t-mid"><rect x="470" y="157" width="136" height="26" rx="5"><title>低压力 pool · 16 线程 · CV + mutex = 83</title></rect><text class="score" x="538" y="175" text-anchor="middle">83</text></g>
+<g class="t-high best"><rect x="626" y="157" width="156" height="26" rx="5"><title>低压力 pool · 16 线程 · std::counting_semaphore = 100</title></rect><text class="score" x="704" y="175" text-anchor="middle">100</text></g>
+<g class="t-high best"><rect x="802" y="157" width="166" height="26" rx="5"><title>低压力 pool · 16 线程 · 混合实现（饥饿阈值 1ms） = 100</title></rect><text class="score" x="885" y="175" text-anchor="middle">100</text></g>
+<text class="rlabel" x="32" y="208">正常压力 pool · 16 线程</text>
+<g class="t-mid"><rect x="314" y="191" width="136" height="26" rx="5"><title>正常压力 pool · 16 线程 · Win32 Semaphore = 82</title></rect><text class="score" x="382" y="209" text-anchor="middle">82</text></g>
+<g class="t-good"><rect x="470" y="191" width="136" height="26" rx="5"><title>正常压力 pool · 16 线程 · CV + mutex = 88</title></rect><text class="score" x="538" y="209" text-anchor="middle">88</text></g>
+<g class="t-high best"><rect x="626" y="191" width="156" height="26" rx="5"><title>正常压力 pool · 16 线程 · std::counting_semaphore = 99</title></rect><text class="score" x="704" y="209" text-anchor="middle">99</text></g>
+<g class="t-good"><rect x="802" y="191" width="166" height="26" rx="5"><title>正常压力 pool · 16 线程 · 混合实现（饥饿阈值 1ms） = 94</title></rect><text class="score" x="885" y="209" text-anchor="middle">94</text></g>
+<text class="rlabel" x="32" y="242">高压力 pool · 16 线程</text>
+<g class="t-mid"><rect x="314" y="225" width="136" height="26" rx="5"><title>高压力 pool · 16 线程 · Win32 Semaphore = 82</title></rect><text class="score" x="382" y="243" text-anchor="middle">82</text></g>
+<g class="t-mid"><rect x="470" y="225" width="136" height="26" rx="5"><title>高压力 pool · 16 线程 · CV + mutex = 78</title></rect><text class="score" x="538" y="243" text-anchor="middle">78</text></g>
+<g class="t-good best"><rect x="626" y="225" width="156" height="26" rx="5"><title>高压力 pool · 16 线程 · std::counting_semaphore = 93</title></rect><text class="score" x="704" y="243" text-anchor="middle">93</text></g>
+<g class="t-good"><rect x="802" y="225" width="166" height="26" rx="5"><title>高压力 pool · 16 线程 · 混合实现（饥饿阈值 1ms） = 88</title></rect><text class="score" x="885" y="243" text-anchor="middle">88</text></g>
+<text class="rlabel" x="32" y="276">低压力限流器（15 消费 + 1 补桶）</text>
+<g class="t-good"><rect x="314" y="259" width="136" height="26" rx="5"><title>低压力限流器（15 消费 + 1 补桶） · Win32 Semaphore = 93</title></rect><text class="score" x="382" y="277" text-anchor="middle">93</text></g>
+<g class="t-good"><rect x="470" y="259" width="136" height="26" rx="5"><title>低压力限流器（15 消费 + 1 补桶） · CV + mutex = 92</title></rect><text class="score" x="514" y="277" text-anchor="middle">92</text><text class="subtag" x="556" y="276" text-anchor="middle">notify_all</text></g>
+<g class="t-high best"><rect x="626" y="259" width="156" height="26" rx="5"><title>低压力限流器（15 消费 + 1 补桶） · std::counting_semaphore = 98</title></rect><text class="score" x="704" y="277" text-anchor="middle">98</text></g>
+<g class="t-mid"><rect x="802" y="259" width="166" height="26" rx="5"><title>低压力限流器（15 消费 + 1 补桶） · 混合实现（饥饿阈值 1ms） = 84</title></rect><text class="score" x="885" y="277" text-anchor="middle">84</text></g>
+<text class="rlabel" x="32" y="310">正常压力限流器（15 消费 + 1 补桶）</text>
+<g class="t-good"><rect x="314" y="293" width="136" height="26" rx="5"><title>正常压力限流器（15 消费 + 1 补桶） · Win32 Semaphore = 93</title></rect><text class="score" x="382" y="311" text-anchor="middle">93</text></g>
+<g class="t-high"><rect x="470" y="293" width="136" height="26" rx="5"><title>正常压力限流器（15 消费 + 1 补桶） · CV + mutex = 99</title></rect><text class="score" x="514" y="311" text-anchor="middle">99</text><text class="subtag" x="556" y="310" text-anchor="middle">notify_one</text></g>
+<g class="t-high best"><rect x="626" y="293" width="156" height="26" rx="5"><title>正常压力限流器（15 消费 + 1 补桶） · std::counting_semaphore = 100</title></rect><text class="score" x="704" y="311" text-anchor="middle">100</text></g>
+<g class="t-high"><rect x="802" y="293" width="166" height="26" rx="5"><title>正常压力限流器（15 消费 + 1 补桶） · 混合实现（饥饿阈值 1ms） = 98</title></rect><text class="score" x="885" y="311" text-anchor="middle">98</text></g>
+<text class="rlabel" x="32" y="344">高压力限流器（15 消费 + 1 补桶）</text>
+<g class="t-high best"><rect x="314" y="327" width="136" height="26" rx="5"><title>高压力限流器（15 消费 + 1 补桶） · Win32 Semaphore = 100</title></rect><text class="score" x="382" y="345" text-anchor="middle">100</text></g>
+<g class="t-good"><rect x="470" y="327" width="136" height="26" rx="5"><title>高压力限流器（15 消费 + 1 补桶） · CV + mutex = 94</title></rect><text class="score" x="514" y="345" text-anchor="middle">94</text><text class="subtag" x="556" y="344" text-anchor="middle">notify_one</text></g>
+<g class="t-good"><rect x="626" y="327" width="156" height="26" rx="5"><title>高压力限流器（15 消费 + 1 补桶） · std::counting_semaphore = 93</title></rect><text class="score" x="704" y="345" text-anchor="middle">93</text></g>
+<g class="t-high"><rect x="802" y="327" width="166" height="26" rx="5"><title>高压力限流器（15 消费 + 1 补桶） · 混合实现（饥饿阈值 1ms） = 98</title></rect><text class="score" x="885" y="345" text-anchor="middle">98</text></g>
+<line x1="24" y1="356" x2="994" y2="356" stroke="var(--grid)" stroke-width="1"/>
+<text class="rlabel-avg" x="32" y="380">日常平均</text>
+<g class="t-good"><rect x="314" y="361" width="136" height="30" rx="5"><title>日常平均 · Win32 Semaphore = 89</title></rect><text class="score-avg" x="382" y="381" text-anchor="middle">89</text></g>
+<g class="t-good"><rect x="470" y="361" width="136" height="30" rx="5"><title>日常平均 · CV + mutex = 89</title></rect><text class="score-avg" x="538" y="381" text-anchor="middle">89</text></g>
+<g class="t-high best"><rect x="626" y="361" width="156" height="30" rx="5"><title>日常平均 · std::counting_semaphore = 97</title></rect><text class="score-avg" x="704" y="381" text-anchor="middle">97</text></g>
+<g class="t-good"><rect x="802" y="361" width="166" height="30" rx="5"><title>日常平均 · 混合实现（饥饿阈值 1ms） = 93</title></rect><text class="score-avg" x="885" y="381" text-anchor="middle">93</text></g>
+<rect x="24" y="404" width="970" height="22" rx="4" fill="var(--sec-bg)"/>
+<text class="sec" x="34" y="419">极端压测</text>
+<text class="rlabel" x="32" y="452">纯抢锁 · 16 线程</text>
+<g class="t-mid"><rect x="314" y="435" width="136" height="26" rx="5"><title>纯抢锁 · 16 线程 · Win32 Semaphore = 76</title></rect><text class="score" x="382" y="453" text-anchor="middle">76</text></g>
+<g class="t-mid"><rect x="470" y="435" width="136" height="26" rx="5"><title>纯抢锁 · 16 线程 · CV + mutex = 74</title></rect><text class="score" x="538" y="453" text-anchor="middle">74</text></g>
+<g class="t-high"><rect x="626" y="435" width="156" height="26" rx="5"><title>纯抢锁 · 16 线程 · std::counting_semaphore = 97</title></rect><text class="score" x="704" y="453" text-anchor="middle">97</text></g>
+<g class="t-high best"><rect x="802" y="435" width="166" height="26" rx="5"><title>纯抢锁 · 16 线程 · 混合实现（饥饿阈值 1ms） = 98</title></rect><text class="score" x="885" y="453" text-anchor="middle">98</text></g>
+<text class="rlabel" x="32" y="486">纯抢锁 · 128 线程</text>
+<g class="t-low"><rect x="314" y="469" width="136" height="26" rx="5"><title>纯抢锁 · 128 线程 · Win32 Semaphore = 53</title></rect><text class="score" x="382" y="487" text-anchor="middle">53</text></g>
+<g class="t-low"><rect x="470" y="469" width="136" height="26" rx="5"><title>纯抢锁 · 128 线程 · CV + mutex = 59</title></rect><text class="score" x="538" y="487" text-anchor="middle">59</text></g>
+<g class="t-high best"><rect x="626" y="469" width="156" height="26" rx="5"><title>纯抢锁 · 128 线程 · std::counting_semaphore = 99</title></rect><text class="score" x="704" y="487" text-anchor="middle">99</text></g>
+<g class="t-high"><rect x="802" y="469" width="166" height="26" rx="5"><title>纯抢锁 · 128 线程 · 混合实现（饥饿阈值 1ms） = 98</title></rect><text class="score" x="885" y="487" text-anchor="middle">98</text></g>
+<text class="rlabel" x="32" y="520">超订 · 128 线程</text>
+<g class="t-low"><rect x="314" y="503" width="136" height="26" rx="5"><title>超订 · 128 线程 · Win32 Semaphore = 57</title></rect><text class="score" x="382" y="521" text-anchor="middle">57</text></g>
+<g class="t-low"><rect x="470" y="503" width="136" height="26" rx="5"><title>超订 · 128 线程 · CV + mutex = 59</title></rect><text class="score" x="538" y="521" text-anchor="middle">59</text></g>
+<g class="t-high best"><rect x="626" y="503" width="156" height="26" rx="5"><title>超订 · 128 线程 · std::counting_semaphore = 96</title></rect><text class="score" x="704" y="521" text-anchor="middle">96</text></g>
+<g class="t-good"><rect x="802" y="503" width="166" height="26" rx="5"><title>超订 · 128 线程 · 混合实现（饥饿阈值 1ms） = 85</title></rect><text class="score" x="885" y="521" text-anchor="middle">85</text></g>
+<text class="rlabel" x="32" y="554">超订 · 256 线程</text>
+<g class="t-low"><rect x="314" y="537" width="136" height="26" rx="5"><title>超订 · 256 线程 · Win32 Semaphore = 62</title></rect><text class="score" x="382" y="555" text-anchor="middle">62</text></g>
+<g class="t-low"><rect x="470" y="537" width="136" height="26" rx="5"><title>超订 · 256 线程 · CV + mutex = 57</title></rect><text class="score" x="538" y="555" text-anchor="middle">57</text></g>
+<g class="t-good best"><rect x="626" y="537" width="156" height="26" rx="5"><title>超订 · 256 线程 · std::counting_semaphore = 88</title></rect><text class="score" x="704" y="555" text-anchor="middle">88</text></g>
+<g class="t-mid"><rect x="802" y="537" width="166" height="26" rx="5"><title>超订 · 256 线程 · 混合实现（饥饿阈值 1ms） = 81</title></rect><text class="score" x="885" y="555" text-anchor="middle">81</text></g>
+<text class="rlabel" x="32" y="588">惊群 · 256 消费 + 1 补桶</text>
+<g class="t-high"><rect x="314" y="571" width="136" height="26" rx="5"><title>惊群 · 256 消费 + 1 补桶 · Win32 Semaphore = 99</title></rect><text class="score" x="382" y="589" text-anchor="middle">99</text></g>
+<g class="t-low"><rect x="470" y="571" width="136" height="26" rx="5"><title>惊群 · 256 消费 + 1 补桶 · CV + mutex = 66</title></rect><text class="score" x="514" y="589" text-anchor="middle">66</text><text class="subtag" x="556" y="588" text-anchor="middle">notify_one</text></g>
+<g class="t-low"><rect x="626" y="571" width="156" height="26" rx="5"><title>惊群 · 256 消费 + 1 补桶 · std::counting_semaphore = 64</title></rect><text class="score" x="704" y="589" text-anchor="middle">64</text></g>
+<g class="t-high best"><rect x="802" y="571" width="166" height="26" rx="5"><title>惊群 · 256 消费 + 1 补桶 · 混合实现（饥饿阈值 1ms） = 100</title></rect><text class="score" x="885" y="589" text-anchor="middle">100</text></g>
+<line x1="24" y1="600" x2="994" y2="600" stroke="var(--grid)" stroke-width="1"/>
+<text class="rlabel-avg" x="32" y="624">极端平均</text>
+<g class="t-low"><rect x="314" y="605" width="136" height="30" rx="5"><title>极端平均 · Win32 Semaphore = 69</title></rect><text class="score-avg" x="382" y="625" text-anchor="middle">69</text></g>
+<g class="t-low"><rect x="470" y="605" width="136" height="30" rx="5"><title>极端平均 · CV + mutex = 63</title></rect><text class="score-avg" x="538" y="625" text-anchor="middle">63</text></g>
+<g class="t-good"><rect x="626" y="605" width="156" height="30" rx="5"><title>极端平均 · std::counting_semaphore = 89</title></rect><text class="score-avg" x="704" y="625" text-anchor="middle">89</text></g>
+<g class="t-good best"><rect x="802" y="605" width="166" height="30" rx="5"><title>极端平均 · 混合实现（饥饿阈值 1ms） = 92</title></rect><text class="score-avg" x="885" y="625" text-anchor="middle">92</text></g>
+</svg>

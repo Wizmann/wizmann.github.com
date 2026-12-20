@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="410" viewBox="0 0 1018 410" role="img" aria-label="图 5  混合实现对比：acquire P999 与 release P999（同批次 3 次运行中位数，对数刻度）">
+<style>
+svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+      --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#8e44ad; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+        --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#b06ee6; }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.ptitle { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.glabel { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.gsub { fill: var(--ink2); font-size: 11px; }
+.lab { fill: var(--ink); font-size: 12px; }
+.val { fill: var(--ink); font-size: 11px; font-variant-numeric: tabular-nums; }
+.val-hi { fill: var(--s4); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tick { font-variant-numeric: tabular-nums; font-size: 11px; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.sep { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 3; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1018" height="410" rx="8"/>
+<text class="title" x="24" y="32">图 5  混合实现对比：acquire P999 与 release P999</text>
+<text class="sub" x="24" y="52">同批次 3 次 10 秒运行的中位数，两图共用相同对数刻度（1µs～100ms）。混合实现压低了 acquire，但把尾延迟转嫁到了 release</text>
+<rect x="24" y="72" width="14" height="10" rx="2" fill="var(--s1)"/>
+<text class="lab" x="44" y="81">Win32 Semaphore</text>
+<rect x="184" y="72" width="14" height="10" rx="2" fill="var(--s3)"/>
+<text class="lab" x="204" y="81">std::counting_semaphore</text>
+<rect x="389" y="72" width="14" height="10" rx="2" fill="var(--s4)"/>
+<text class="lab" x="409" y="81">混合实现（饥饿阈值 1ms）</text>
+<text class="ptitle" x="195" y="110">acquire P999（越短越好）</text>
+<line class="grid" x1="195.0" y1="122" x2="195.0" y2="374"/>
+<text class="tick" x="195.0" y="390" text-anchor="middle">1µs</text>
+<line class="grid" x1="269.0" y1="122" x2="269.0" y2="374"/>
+<text class="tick" x="269.0" y="390" text-anchor="middle">10µs</text>
+<line class="grid" x1="343.0" y1="122" x2="343.0" y2="374"/>
+<text class="tick" x="343.0" y="390" text-anchor="middle">100µs</text>
+<line class="grid" x1="417.0" y1="122" x2="417.0" y2="374"/>
+<text class="tick" x="417.0" y="390" text-anchor="middle">1ms</text>
+<line class="grid" x1="491.0" y1="122" x2="491.0" y2="374"/>
+<text class="tick" x="491.0" y="390" text-anchor="middle">10ms</text>
+<line class="grid" x1="565.0" y1="122" x2="565.0" y2="374"/>
+<text class="tick" x="565.0" y="390" text-anchor="middle">100ms</text>
+<line class="axis" x1="195" y1="122" x2="195" y2="374"/>
+<text class="ptitle" x="615" y="110">release P999（越短越好）</text>
+<line class="grid" x1="615.0" y1="122" x2="615.0" y2="374"/>
+<text class="tick" x="615.0" y="390" text-anchor="middle">1µs</text>
+<line class="grid" x1="689.0" y1="122" x2="689.0" y2="374"/>
+<text class="tick" x="689.0" y="390" text-anchor="middle">10µs</text>
+<line class="grid" x1="763.0" y1="122" x2="763.0" y2="374"/>
+<text class="tick" x="763.0" y="390" text-anchor="middle">100µs</text>
+<line class="grid" x1="837.0" y1="122" x2="837.0" y2="374"/>
+<text class="tick" x="837.0" y="390" text-anchor="middle">1ms</text>
+<line class="grid" x1="911.0" y1="122" x2="911.0" y2="374"/>
+<text class="tick" x="911.0" y="390" text-anchor="middle">10ms</text>
+<line class="grid" x1="985.0" y1="122" x2="985.0" y2="374"/>
+<text class="tick" x="985.0" y="390" text-anchor="middle">100ms</text>
+<line class="axis" x1="615" y1="122" x2="615" y2="374"/>
+<text class="glabel" x="24" y="158">日常高压力 pool</text>
+<text class="gsub" x="24" y="176">16 线程 · 8 token</text>
+<rect x="195" y="135.0" width="136.1" height="14" rx="2.5" fill="var(--s1)" fill-opacity="0.85"><title>日常高压力 pool · Win32 Semaphore · acq P999 = 69.1µs</title></rect>
+<text class="val" x="337.1" y="146.0">69.1µs</text>
+<rect x="195" y="155.0" width="144.1" height="14" rx="2.5" fill="var(--s3)" fill-opacity="0.85"><title>日常高压力 pool · std::counting_semaphore · acq P999 = 88.6µs</title></rect>
+<text class="val" x="345.1" y="166.0">88.6µs</text>
+<rect x="195" y="175.0" width="173.7" height="14" rx="2.5" fill="var(--s4)" fill-opacity="0.85"><title>日常高压力 pool · 混合实现（饥饿阈值 1ms） · acq P999 = 222µs</title></rect>
+<text class="val" x="374.7" y="186.0">222µs</text>
+<rect x="615" y="135.0" width="117.0" height="14" rx="2.5" fill="var(--s1)" fill-opacity="0.85"><title>日常高压力 pool · Win32 Semaphore · rel P999 = 38.1µs</title></rect>
+<text class="val" x="738.0" y="146.0">38.1µs</text>
+<rect x="615" y="155.0" width="22.3" height="14" rx="2.5" fill="var(--s3)" fill-opacity="0.85"><title>日常高压力 pool · std::counting_semaphore · rel P999 = 2.0µs</title></rect>
+<text class="val" x="643.3" y="166.0">2.0µs</text>
+<rect x="615" y="175.0" width="178.8" height="14" rx="2.5" fill="var(--s4)" fill-opacity="0.85"><title>日常高压力 pool · 混合实现（饥饿阈值 1ms） · rel P999 = 261µs</title></rect>
+<text class="val" x="799.8" y="186.0">261µs</text>
+<line class="sep" x1="24" y1="205" x2="994" y2="205"/>
+<text class="glabel" x="24" y="244">超订 · 128 线程</text>
+<text class="gsub" x="24" y="262">50 token · 持有 2µs / 间隔 2µs</text>
+<rect x="195" y="221.0" width="281.3" height="14" rx="2.5" fill="var(--s1)" fill-opacity="0.85"><title>超订 · 128 线程 · Win32 Semaphore · acq P999 = 6.32ms</title></rect>
+<text class="val" x="482.3" y="232.0">6.32ms</text>
+<rect x="195" y="241.0" width="130.5" height="14" rx="2.5" fill="var(--s3)" fill-opacity="0.85"><title>超订 · 128 线程 · std::counting_semaphore · acq P999 = 58.1µs</title></rect>
+<text class="val" x="331.5" y="252.0">58.1µs</text>
+<rect x="195" y="261.0" width="100.6" height="14" rx="2.5" fill="var(--s4)" fill-opacity="0.85"><title>超订 · 128 线程 · 混合实现（饥饿阈值 1ms） · acq P999 = 22.9µs</title></rect>
+<text class="val" x="301.6" y="272.0">22.9µs</text>
+<rect x="615" y="221.0" width="206.1" height="14" rx="2.5" fill="var(--s1)" fill-opacity="0.85"><title>超订 · 128 线程 · Win32 Semaphore · rel P999 = 610µs</title></rect>
+<text class="val" x="827.1" y="232.0">610µs</text>
+<rect x="615" y="241.0" width="15.1" height="14" rx="2.5" fill="var(--s3)" fill-opacity="0.85"><title>超订 · 128 线程 · std::counting_semaphore · rel P999 = 1.6µs</title></rect>
+<text class="val" x="636.1" y="252.0">1.6µs</text>
+<rect x="615" y="261.0" width="269.3" height="14" rx="2.5" fill="var(--s4)" fill-opacity="0.95"><title>超订 · 128 线程 · 混合实现（饥饿阈值 1ms） · rel P999 = 4.36ms</title></rect>
+<text class="val-hi" x="890.3" y="272.0">4.36ms</text>
+<line class="sep" x1="24" y1="291" x2="994" y2="291"/>
+<text class="glabel" x="24" y="330">超订 · 256 线程</text>
+<text class="gsub" x="24" y="348">50 token · 持有 2µs / 间隔 2µs</text>
+<rect x="195" y="307.0" width="282.0" height="14" rx="2.5" fill="var(--s1)" fill-opacity="0.85"><title>超订 · 256 线程 · Win32 Semaphore · acq P999 = 6.46ms</title></rect>
+<text class="val" x="483.0" y="318.0">6.46ms</text>
+<rect x="195" y="327.0" width="322.3" height="14" rx="2.5" fill="var(--s3)" fill-opacity="0.85"><title>超订 · 256 线程 · std::counting_semaphore · acq P999 = 22.7ms</title></rect>
+<text class="val" x="523.3" y="338.0">22.7ms</text>
+<rect x="195" y="347.0" width="225.6" height="14" rx="2.5" fill="var(--s4)" fill-opacity="0.85"><title>超订 · 256 线程 · 混合实现（饥饿阈值 1ms） · acq P999 = 1.12ms</title></rect>
+<text class="val" x="426.6" y="358.0">1.12ms</text>
+<rect x="615" y="307.0" width="209.4" height="14" rx="2.5" fill="var(--s1)" fill-opacity="0.85"><title>超订 · 256 线程 · Win32 Semaphore · rel P999 = 676µs</title></rect>
+<text class="val" x="830.4" y="318.0">676µs</text>
+<rect x="615" y="327.0" width="17.1" height="14" rx="2.5" fill="var(--s3)" fill-opacity="0.85"><title>超订 · 256 线程 · std::counting_semaphore · rel P999 = 1.7µs</title></rect>
+<text class="val" x="638.1" y="338.0">1.7µs</text>
+<rect x="615" y="347.0" width="317.1" height="14" rx="2.5" fill="var(--s4)" fill-opacity="0.95"><title>超订 · 256 线程 · 混合实现（饥饿阈值 1ms） · rel P999 = 19.3ms</title></rect>
+<text class="val-hi" x="938.1" y="358.0">19.3ms</text>
+</svg>

@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="638" viewBox="0 0 1150 638" role="img" aria-label="图 3  极端测试：50 个 token，线程数最多到 256（远超 16 个逻辑核）">
+<style>
+svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+      --s1:#257de0; --s2:#f47230; --s3:#00b894; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+        --s1:#338ced; --s2:#e76624; --s3:#00a888; }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.ptitle { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.lab { fill: var(--ink); font-size: 11.5px; }
+.tick { font-variant-numeric: tabular-nums; font-size: 11px; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1150" height="638" rx="8"/>
+<text class="title" x="24" y="32">图 3  极端测试：50 个 token，线程数最多到 256（远超 16 个逻辑核）</text>
+<text class="sub" x="24" y="52">横轴按 2 的幂排列；线程数 &gt; 16 时 CPU 已超订，ms 级尾延迟里混有调度时间片</text>
+<line x1="24" y1="82" x2="46" y2="82" stroke="var(--s1)" stroke-width="2"/>
+<circle cx="35.0" cy="82.0" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore</title></circle>
+<text class="lab" x="54" y="86">Win32 Semaphore</text>
+<line x1="182.6" y1="82" x2="204.6" y2="82" stroke="var(--s2)" stroke-width="2"/>
+<circle cx="193.6" cy="82.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable</title></circle>
+<text class="lab" x="212.6" y="86">std::mutex + condition_variable</text>
+<line x1="450.64" y1="82" x2="472.64" y2="82" stroke="var(--s3)" stroke-width="2"/>
+<circle cx="461.6" cy="82.0" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore</title></circle>
+<text class="lab" x="480.64" y="86">std::counting_semaphore</text>
+<text class="ptitle" x="70" y="108">纯抢锁（持有 0 / 间隔 0） · P50</text>
+<line class="grid" x1="70" y1="290.0" x2="320" y2="290.0"/>
+<text class="tick" x="64" y="294.0" text-anchor="end">100ns</text>
+<line class="grid" x1="70" y1="247.5" x2="320" y2="247.5"/>
+<text class="tick" x="64" y="251.5" text-anchor="end">1µs</text>
+<line class="grid" x1="70" y1="205.0" x2="320" y2="205.0"/>
+<text class="tick" x="64" y="209.0" text-anchor="end">10µs</text>
+<line class="grid" x1="70" y1="162.5" x2="320" y2="162.5"/>
+<text class="tick" x="64" y="166.5" text-anchor="end">100µs</text>
+<line class="grid" x1="70" y1="120.0" x2="320" y2="120.0"/>
+<text class="tick" x="64" y="124.0" text-anchor="end">1ms</text>
+<line class="axis" x1="70" y1="290" x2="320" y2="290"/>
+<line class="axis" x1="153.3" y1="120" x2="153.3" y2="290"/>
+<text class="tick" x="157.3" y="131">16 核</text>
+<line class="axis" x1="221.8" y1="120" x2="221.8" y2="290"/>
+<text class="tick" x="225.8" y="131">50 token</text>
+<text class="tick" x="70.0" y="306" text-anchor="middle">4</text>
+<text class="tick" x="111.7" y="306" text-anchor="middle">8</text>
+<text class="tick" x="153.3" y="306" text-anchor="middle">16</text>
+<text class="tick" x="195.0" y="306" text-anchor="middle">32</text>
+<text class="tick" x="236.7" y="306" text-anchor="middle">64</text>
+<text class="tick" x="278.3" y="306" text-anchor="middle">128</text>
+<text class="tick" x="320.0" y="306" text-anchor="middle">256</text>
+<text class="tick" x="195.0" y="322" text-anchor="middle">线程数</text>
+<path d="M70.0,258.1 L111.7,235.4 L153.3,218.4 L195.0,218.2 L236.7,218.2 L278.3,158.9" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="258.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 4 线程 · P50 = 564ns</title></circle>
+<circle cx="111.7" cy="235.4" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 8 线程 · P50 = 1.9µs</title></circle>
+<circle cx="153.3" cy="218.4" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 16 线程 · P50 = 4.8µs</title></circle>
+<circle cx="195.0" cy="218.2" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 32 线程 · P50 = 4.9µs</title></circle>
+<circle cx="236.7" cy="218.2" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 64 线程 · P50 = 4.9µs</title></circle>
+<circle cx="278.3" cy="158.9" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 128 线程 · P50 = 121µs</title></circle>
+<path d="M70.0,286.0 L111.7,269.1 L153.3,259.1 L195.0,259.1 L236.7,259.4 L278.3,257.6" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="286.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 4 线程 · P50 = 124ns</title></circle>
+<circle cx="111.7" cy="269.1" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 8 线程 · P50 = 310ns</title></circle>
+<circle cx="153.3" cy="259.1" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 16 线程 · P50 = 532ns</title></circle>
+<circle cx="195.0" cy="259.1" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 32 线程 · P50 = 532ns</title></circle>
+<circle cx="236.7" cy="259.4" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 64 线程 · P50 = 524ns</title></circle>
+<circle cx="278.3" cy="257.6" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 128 线程 · P50 = 580ns</title></circle>
+<path d="M70.0,279.5 L111.7,268.9 L153.3,255.4 L195.0,253.9 L236.7,254.1 L278.3,253.1" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="279.5" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 4 线程 · P50 = 177ns</title></circle>
+<circle cx="111.7" cy="268.9" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 8 线程 · P50 = 314ns</title></circle>
+<circle cx="153.3" cy="255.4" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 16 线程 · P50 = 652ns</title></circle>
+<circle cx="195.0" cy="253.9" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 32 线程 · P50 = 708ns</title></circle>
+<circle cx="236.7" cy="254.1" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 64 线程 · P50 = 700ns</title></circle>
+<circle cx="278.3" cy="253.1" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 128 线程 · P50 = 740ns</title></circle>
+<text class="lab" x="287.3" y="162.9">Semaphore</text>
+<text class="lab" x="287.3" y="257.1">std::sem</text>
+<text class="ptitle" x="445" y="108">纯抢锁（持有 0 / 间隔 0） · P99</text>
+<line class="grid" x1="445" y1="290.0" x2="695" y2="290.0"/>
+<text class="tick" x="439" y="294.0" text-anchor="end">100ns</text>
+<line class="grid" x1="445" y1="256.0" x2="695" y2="256.0"/>
+<text class="tick" x="439" y="260.0" text-anchor="end">1µs</text>
+<line class="grid" x1="445" y1="222.0" x2="695" y2="222.0"/>
+<text class="tick" x="439" y="226.0" text-anchor="end">10µs</text>
+<line class="grid" x1="445" y1="188.0" x2="695" y2="188.0"/>
+<text class="tick" x="439" y="192.0" text-anchor="end">100µs</text>
+<line class="grid" x1="445" y1="154.0" x2="695" y2="154.0"/>
+<text class="tick" x="439" y="158.0" text-anchor="end">1ms</text>
+<line class="grid" x1="445" y1="120.0" x2="695" y2="120.0"/>
+<text class="tick" x="439" y="124.0" text-anchor="end">10ms</text>
+<line class="axis" x1="445" y1="290" x2="695" y2="290"/>
+<line class="axis" x1="528.3" y1="120" x2="528.3" y2="290"/>
+<text class="tick" x="532.3" y="131">16 核</text>
+<line class="axis" x1="596.8" y1="120" x2="596.8" y2="290"/>
+<text class="tick" x="600.8" y="131">50 token</text>
+<text class="tick" x="445.0" y="306" text-anchor="middle">4</text>
+<text class="tick" x="486.7" y="306" text-anchor="middle">8</text>
+<text class="tick" x="528.3" y="306" text-anchor="middle">16</text>
+<text class="tick" x="570.0" y="306" text-anchor="middle">32</text>
+<text class="tick" x="611.7" y="306" text-anchor="middle">64</text>
+<text class="tick" x="653.3" y="306" text-anchor="middle">128</text>
+<text class="tick" x="695.0" y="306" text-anchor="middle">256</text>
+<text class="tick" x="570.0" y="322" text-anchor="middle">线程数</text>
+<path d="M445.0,251.4 L486.7,222.3 L528.3,203.7 L570.0,203.5 L611.7,203.5 L653.3,149.7" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="445.0" cy="251.4" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 4 线程 · P99 = 1.4µs</title></circle>
+<circle cx="486.7" cy="222.3" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 8 线程 · P99 = 9.8µs</title></circle>
+<circle cx="528.3" cy="203.7" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 16 线程 · P99 = 34.6µs</title></circle>
+<circle cx="570.0" cy="203.5" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 32 线程 · P99 = 35.1µs</title></circle>
+<circle cx="611.7" cy="203.5" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 64 线程 · P99 = 35.1µs</title></circle>
+<circle cx="653.3" cy="149.7" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 128 线程 · P99 = 1.3ms</title></circle>
+<path d="M445.0,225.0 L486.7,209.0 L528.3,190.7 L570.0,187.7 L611.7,185.8 L653.3,175.0" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="445.0" cy="225.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 4 线程 · P99 = 8.2µs</title></circle>
+<circle cx="486.7" cy="209.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 8 线程 · P99 = 24.2µs</title></circle>
+<circle cx="528.3" cy="190.7" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 16 线程 · P99 = 83.5µs</title></circle>
+<circle cx="570.0" cy="187.7" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 32 线程 · P99 = 102µs</title></circle>
+<circle cx="611.7" cy="185.8" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 64 线程 · P99 = 116µs</title></circle>
+<circle cx="653.3" cy="175.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 128 线程 · P99 = 241µs</title></circle>
+<path d="M445.0,264.7 L486.7,247.2 L528.3,238.0 L570.0,237.5 L611.7,237.8 L653.3,237.4" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="445.0" cy="264.7" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 4 线程 · P99 = 556ns</title></circle>
+<circle cx="486.7" cy="247.2" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 8 线程 · P99 = 1.8µs</title></circle>
+<circle cx="528.3" cy="238.0" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 16 线程 · P99 = 3.4µs</title></circle>
+<circle cx="570.0" cy="237.5" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 32 线程 · P99 = 3.5µs</title></circle>
+<circle cx="611.7" cy="237.8" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 64 线程 · P99 = 3.4µs</title></circle>
+<circle cx="653.3" cy="237.4" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 128 线程 · P99 = 3.5µs</title></circle>
+<text class="lab" x="662.3" y="153.7">Semaphore</text>
+<text class="lab" x="662.3" y="179.0">CV</text>
+<text class="lab" x="662.3" y="241.4">std::sem</text>
+<text class="ptitle" x="820" y="108">纯抢锁（持有 0 / 间隔 0） · P999</text>
+<line class="grid" x1="820" y1="290.0" x2="1070" y2="290.0"/>
+<text class="tick" x="814" y="294.0" text-anchor="end">100ns</text>
+<line class="grid" x1="820" y1="261.7" x2="1070" y2="261.7"/>
+<text class="tick" x="814" y="265.7" text-anchor="end">1µs</text>
+<line class="grid" x1="820" y1="233.3" x2="1070" y2="233.3"/>
+<text class="tick" x="814" y="237.3" text-anchor="end">10µs</text>
+<line class="grid" x1="820" y1="205.0" x2="1070" y2="205.0"/>
+<text class="tick" x="814" y="209.0" text-anchor="end">100µs</text>
+<line class="grid" x1="820" y1="176.7" x2="1070" y2="176.7"/>
+<text class="tick" x="814" y="180.7" text-anchor="end">1ms</text>
+<line class="grid" x1="820" y1="148.3" x2="1070" y2="148.3"/>
+<text class="tick" x="814" y="152.3" text-anchor="end">10ms</text>
+<line class="grid" x1="820" y1="120.0" x2="1070" y2="120.0"/>
+<text class="tick" x="814" y="124.0" text-anchor="end">100ms</text>
+<line class="axis" x1="820" y1="290" x2="1070" y2="290"/>
+<line class="axis" x1="903.3" y1="120" x2="903.3" y2="290"/>
+<text class="tick" x="907.3" y="131">16 核</text>
+<line class="axis" x1="971.8" y1="120" x2="971.8" y2="290"/>
+<text class="tick" x="975.8" y="131">50 token</text>
+<text class="tick" x="820.0" y="306" text-anchor="middle">4</text>
+<text class="tick" x="861.7" y="306" text-anchor="middle">8</text>
+<text class="tick" x="903.3" y="306" text-anchor="middle">16</text>
+<text class="tick" x="945.0" y="306" text-anchor="middle">32</text>
+<text class="tick" x="986.7" y="306" text-anchor="middle">64</text>
+<text class="tick" x="1028.3" y="306" text-anchor="middle">128</text>
+<text class="tick" x="1070.0" y="306" text-anchor="middle">256</text>
+<text class="tick" x="945.0" y="322" text-anchor="middle">线程数</text>
+<path d="M820.0,251.1 L861.7,220.5 L903.3,207.2 L945.0,165.2 L986.7,152.6 L1028.3,154.6" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="820.0" cy="251.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 4 线程 · P999 = 2.4µs</title></circle>
+<circle cx="861.7" cy="220.5" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 8 线程 · P999 = 28.3µs</title></circle>
+<circle cx="903.3" cy="207.2" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 16 线程 · P999 = 83.5µs</title></circle>
+<circle cx="945.0" cy="165.2" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 32 线程 · P999 = 2.5ms</title></circle>
+<circle cx="986.7" cy="152.6" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 64 线程 · P999 = 7.0ms</title></circle>
+<circle cx="1028.3" cy="154.6" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 128 线程 · P999 = 6.0ms</title></circle>
+<path d="M820.0,216.2 L861.7,197.4 L903.3,185.2 L945.0,167.5 L986.7,154.8 L1028.3,144.3" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="820.0" cy="216.2" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 4 线程 · P999 = 40.2µs</title></circle>
+<circle cx="861.7" cy="197.4" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 8 线程 · P999 = 185µs</title></circle>
+<circle cx="903.3" cy="185.2" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 16 线程 · P999 = 502µs</title></circle>
+<circle cx="945.0" cy="167.5" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 32 线程 · P999 = 2.1ms</title></circle>
+<circle cx="986.7" cy="154.8" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 64 线程 · P999 = 5.9ms</title></circle>
+<circle cx="1028.3" cy="144.3" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 128 线程 · P999 = 13.8ms</title></circle>
+<path d="M820.0,263.1 L861.7,246.0 L903.3,236.4 L945.0,235.7 L986.7,236.0 L1028.3,235.7" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="820.0" cy="263.1" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 4 线程 · P999 = 892ns</title></circle>
+<circle cx="861.7" cy="246.0" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 8 线程 · P999 = 3.6µs</title></circle>
+<circle cx="903.3" cy="236.4" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 16 线程 · P999 = 7.8µs</title></circle>
+<circle cx="945.0" cy="235.7" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 32 线程 · P999 = 8.3µs</title></circle>
+<circle cx="986.7" cy="236.0" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 64 线程 · P999 = 8.0µs</title></circle>
+<circle cx="1028.3" cy="235.7" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 128 线程 · P999 = 8.3µs</title></circle>
+<text class="lab" x="1037.3" y="148.3">CV</text>
+<text class="lab" x="1037.3" y="239.7">std::sem</text>
+<text class="ptitle" x="70" y="362">超订（持有 2µs / 间隔 2µs） · P50</text>
+<line class="grid" x1="70" y1="544.0" x2="320" y2="544.0"/>
+<text class="tick" x="64" y="548.0" text-anchor="end">10ns</text>
+<line class="grid" x1="70" y1="510.0" x2="320" y2="510.0"/>
+<text class="tick" x="64" y="514.0" text-anchor="end">100ns</text>
+<line class="grid" x1="70" y1="476.0" x2="320" y2="476.0"/>
+<text class="tick" x="64" y="480.0" text-anchor="end">1µs</text>
+<line class="grid" x1="70" y1="442.0" x2="320" y2="442.0"/>
+<text class="tick" x="64" y="446.0" text-anchor="end">10µs</text>
+<line class="grid" x1="70" y1="408.0" x2="320" y2="408.0"/>
+<text class="tick" x="64" y="412.0" text-anchor="end">100µs</text>
+<line class="grid" x1="70" y1="374.0" x2="320" y2="374.0"/>
+<text class="tick" x="64" y="378.0" text-anchor="end">1ms</text>
+<line class="axis" x1="70" y1="544" x2="320" y2="544"/>
+<line class="axis" x1="153.3" y1="374" x2="153.3" y2="544"/>
+<text class="tick" x="157.3" y="385">16 核</text>
+<line class="axis" x1="221.8" y1="374" x2="221.8" y2="544"/>
+<text class="tick" x="225.8" y="385">50 token</text>
+<text class="tick" x="70.0" y="560" text-anchor="middle">4</text>
+<text class="tick" x="111.7" y="560" text-anchor="middle">8</text>
+<text class="tick" x="153.3" y="560" text-anchor="middle">16</text>
+<text class="tick" x="195.0" y="560" text-anchor="middle">32</text>
+<text class="tick" x="236.7" y="560" text-anchor="middle">64</text>
+<text class="tick" x="278.3" y="560" text-anchor="middle">128</text>
+<text class="tick" x="320.0" y="560" text-anchor="middle">256</text>
+<text class="tick" x="195.0" y="576" text-anchor="middle">线程数</text>
+<path d="M195.0,466.1 L236.7,468.3 L278.3,408.2 L320.0,394.1" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="195.0" cy="466.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 32 线程 · P50 = 2.0µs</title></circle>
+<circle cx="236.7" cy="468.3" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 64 线程 · P50 = 1.7µs</title></circle>
+<circle cx="278.3" cy="408.2" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 128 线程 · P50 = 98.8µs</title></circle>
+<circle cx="320.0" cy="394.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 256 线程 · P50 = 257µs</title></circle>
+<path d="M195.0,481.6 L236.7,481.4 L278.3,480.8 L320.0,478.4" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="195.0" cy="481.6" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 32 线程 · P50 = 684ns</title></circle>
+<circle cx="236.7" cy="481.4" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 64 线程 · P50 = 692ns</title></circle>
+<circle cx="278.3" cy="480.8" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 128 线程 · P50 = 724ns</title></circle>
+<circle cx="320.0" cy="478.4" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 256 线程 · P50 = 852ns</title></circle>
+<path d="M195.0,510.0 L236.7,510.3 L278.3,509.9 L320.0,510.0" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="195.0" cy="510.0" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 32 线程 · P50 = 100ns</title></circle>
+<circle cx="236.7" cy="510.3" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 64 线程 · P50 = 98ns</title></circle>
+<circle cx="278.3" cy="509.9" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 128 线程 · P50 = 101ns</title></circle>
+<circle cx="320.0" cy="510.0" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 256 线程 · P50 = 100ns</title></circle>
+<text class="lab" x="329.0" y="398.1">Semaphore</text>
+<text class="lab" x="329.0" y="482.4">CV</text>
+<text class="lab" x="329.0" y="514.0">std::sem</text>
+<text class="ptitle" x="445" y="362">超订（持有 2µs / 间隔 2µs） · P99</text>
+<line class="grid" x1="445" y1="544.0" x2="695" y2="544.0"/>
+<text class="tick" x="439" y="548.0" text-anchor="end">100ns</text>
+<line class="grid" x1="445" y1="510.0" x2="695" y2="510.0"/>
+<text class="tick" x="439" y="514.0" text-anchor="end">1µs</text>
+<line class="grid" x1="445" y1="476.0" x2="695" y2="476.0"/>
+<text class="tick" x="439" y="480.0" text-anchor="end">10µs</text>
+<line class="grid" x1="445" y1="442.0" x2="695" y2="442.0"/>
+<text class="tick" x="439" y="446.0" text-anchor="end">100µs</text>
+<line class="grid" x1="445" y1="408.0" x2="695" y2="408.0"/>
+<text class="tick" x="439" y="412.0" text-anchor="end">1ms</text>
+<line class="grid" x1="445" y1="374.0" x2="695" y2="374.0"/>
+<text class="tick" x="439" y="378.0" text-anchor="end">10ms</text>
+<line class="axis" x1="445" y1="544" x2="695" y2="544"/>
+<line class="axis" x1="528.3" y1="374" x2="528.3" y2="544"/>
+<text class="tick" x="532.3" y="385">16 核</text>
+<line class="axis" x1="596.8" y1="374" x2="596.8" y2="544"/>
+<text class="tick" x="600.8" y="385">50 token</text>
+<text class="tick" x="445.0" y="560" text-anchor="middle">4</text>
+<text class="tick" x="486.7" y="560" text-anchor="middle">8</text>
+<text class="tick" x="528.3" y="560" text-anchor="middle">16</text>
+<text class="tick" x="570.0" y="560" text-anchor="middle">32</text>
+<text class="tick" x="611.7" y="560" text-anchor="middle">64</text>
+<text class="tick" x="653.3" y="560" text-anchor="middle">128</text>
+<text class="tick" x="695.0" y="560" text-anchor="middle">256</text>
+<text class="tick" x="570.0" y="576" text-anchor="middle">线程数</text>
+<path d="M570.0,471.0 L611.7,471.6 L653.3,432.1 L695.0,422.0" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.0" cy="471.0" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 32 线程 · P99 = 14.0µs</title></circle>
+<circle cx="611.7" cy="471.6" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 64 线程 · P99 = 13.5µs</title></circle>
+<circle cx="653.3" cy="432.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 128 线程 · P99 = 196µs</title></circle>
+<circle cx="695.0" cy="422.0" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 256 线程 · P99 = 387µs</title></circle>
+<path d="M570.0,449.5 L611.7,444.0 L653.3,434.8 L695.0,382.9" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.0" cy="449.5" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 32 线程 · P99 = 60.2µs</title></circle>
+<circle cx="611.7" cy="444.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 64 线程 · P99 = 87.6µs</title></circle>
+<circle cx="653.3" cy="434.8" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 128 线程 · P99 = 163µs</title></circle>
+<circle cx="695.0" cy="382.9" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 256 线程 · P99 = 5.5ms</title></circle>
+<path d="M570.0,529.8 L611.7,530.2 L653.3,480.3 L695.0,469.2" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="570.0" cy="529.8" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 32 线程 · P99 = 262ns</title></circle>
+<circle cx="611.7" cy="530.2" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 64 线程 · P99 = 255ns</title></circle>
+<circle cx="653.3" cy="480.3" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 128 线程 · P99 = 7.5µs</title></circle>
+<circle cx="695.0" cy="469.2" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 256 线程 · P99 = 15.8µs</title></circle>
+<text class="lab" x="704.0" y="386.9">CV</text>
+<text class="lab" x="704.0" y="426.0">Semaphore</text>
+<text class="lab" x="704.0" y="473.2">std::sem</text>
+<text class="ptitle" x="820" y="362">超订（持有 2µs / 间隔 2µs） · P999</text>
+<line class="grid" x1="820" y1="544.0" x2="1070" y2="544.0"/>
+<text class="tick" x="814" y="548.0" text-anchor="end">100ns</text>
+<line class="grid" x1="820" y1="515.7" x2="1070" y2="515.7"/>
+<text class="tick" x="814" y="519.7" text-anchor="end">1µs</text>
+<line class="grid" x1="820" y1="487.3" x2="1070" y2="487.3"/>
+<text class="tick" x="814" y="491.3" text-anchor="end">10µs</text>
+<line class="grid" x1="820" y1="459.0" x2="1070" y2="459.0"/>
+<text class="tick" x="814" y="463.0" text-anchor="end">100µs</text>
+<line class="grid" x1="820" y1="430.7" x2="1070" y2="430.7"/>
+<text class="tick" x="814" y="434.7" text-anchor="end">1ms</text>
+<line class="grid" x1="820" y1="402.3" x2="1070" y2="402.3"/>
+<text class="tick" x="814" y="406.3" text-anchor="end">10ms</text>
+<line class="grid" x1="820" y1="374.0" x2="1070" y2="374.0"/>
+<text class="tick" x="814" y="378.0" text-anchor="end">100ms</text>
+<line class="axis" x1="820" y1="544" x2="1070" y2="544"/>
+<line class="axis" x1="903.3" y1="374" x2="903.3" y2="544"/>
+<text class="tick" x="907.3" y="385">16 核</text>
+<line class="axis" x1="971.8" y1="374" x2="971.8" y2="544"/>
+<text class="tick" x="975.8" y="385">50 token</text>
+<text class="tick" x="820.0" y="560" text-anchor="middle">4</text>
+<text class="tick" x="861.7" y="560" text-anchor="middle">8</text>
+<text class="tick" x="903.3" y="560" text-anchor="middle">16</text>
+<text class="tick" x="945.0" y="560" text-anchor="middle">32</text>
+<text class="tick" x="986.7" y="560" text-anchor="middle">64</text>
+<text class="tick" x="1028.3" y="560" text-anchor="middle">128</text>
+<text class="tick" x="1070.0" y="560" text-anchor="middle">256</text>
+<text class="tick" x="945.0" y="576" text-anchor="middle">线程数</text>
+<path d="M945.0,422.5 L986.7,408.5 L1028.3,408.1 L1070.0,408.4" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="945.0" cy="422.5" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 32 线程 · P999 = 1.9ms</title></circle>
+<circle cx="986.7" cy="408.5" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 64 线程 · P999 = 6.1ms</title></circle>
+<circle cx="1028.3" cy="408.1" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 128 线程 · P999 = 6.3ms</title></circle>
+<circle cx="1070.0" cy="408.4" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Win32 Semaphore · 256 线程 · P999 = 6.1ms</title></circle>
+<path d="M945.0,422.0 L986.7,409.3 L1028.3,398.2 L1070.0,390.2" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="945.0" cy="422.0" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 32 线程 · P999 = 2.0ms</title></circle>
+<circle cx="986.7" cy="409.3" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 64 线程 · P999 = 5.7ms</title></circle>
+<circle cx="1028.3" cy="398.2" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 128 线程 · P999 = 14.0ms</title></circle>
+<circle cx="1070.0" cy="390.2" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>std::mutex + condition_variable · 256 线程 · P999 = 26.9ms</title></circle>
+<path d="M945.0,524.0 L986.7,524.7 L1028.3,465.6 L1070.0,392.4" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="945.0" cy="524.0" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 32 线程 · P999 = 510ns</title></circle>
+<circle cx="986.7" cy="524.7" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 64 线程 · P999 = 478ns</title></circle>
+<circle cx="1028.3" cy="465.6" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 128 线程 · P999 = 58.6µs</title></circle>
+<circle cx="1070.0" cy="392.4" r="4.5" fill="var(--s3)" stroke="var(--surface)" stroke-width="2"><title>std::counting_semaphore · 256 线程 · P999 = 22.4ms</title></circle>
+<text class="lab" x="1079.0" y="394.2">CV</text>
+<text class="lab" x="1079.0" y="412.4">Semaphore</text>
+</svg>

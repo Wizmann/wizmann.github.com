@@ -78,10 +78,16 @@ All new posts and AI-assisted drafts/rewrites **must** follow Wizmann's authenti
 - **No fake code blocks**: Use fenced code blocks only for real code, CLI commands, configs, wire formats, or clear ASCII state/structure diagrams—never wrap ordinary Chinese prose summaries or bullet points in ` ```text `.
 - **Minimal horizontal rules & zero decorative emojis**: Do not insert `---` between every heading. Do not use decorative emojis (`⚠️`, `✅`, `❌`, `👉`, `🔗`) as list bullets or section adornments.
 - **No Logseq outline artifacts**: Never nest headings inside bullet lists (`- ## 标题`).
+- **Self-descriptive labels & explicit baselines**: Never drop an undefined abbreviation, benchmark flag, cryptic parenthetical, half-specified role label, or dangling comparative into a table or paragraph (e.g., `hold/think`, bare `(1ms)`, `(阈值 1ms)`, `15 消费线程` without `+ 1 补桶线程`, or `0.5～1.5 倍` / `保留了八成` without stating the baseline). Define custom concepts right where they are first used (especially directly above any table that references them), and make every table header, row label, and ratio self-explanatory on sight.
+- **No unbacked prose numbers beside tables**: Whenever prose cites a metric to support a point next to a table (e.g., "all four implementations have an 87µs mean wait"), that column must appear in the table itself (or have its derivation explicitly shown), so readers never have to wonder where the number came from.
 - **Simple headings**: Prefer plain, descriptive headings (`## 背景`, `## 读放大`, `## 实现`, `## 小结`) over clickbait/essayist parallel titles.
 
 ### Anti-AI Blacklist (Strictly Avoid)
 
+Write as a human engineer assuming the reader actively dislikes AI-generated prose—keep the tone understated and hide any performative "smart/alpha AI" cadence so the post reads indistinguishably from hand-written engineering notes.
+
+- **Performative / try-hard "clever AI" tone**: Avoid theatrical narration, self-media buzzwords, and overly slick punchlines ("吊打", "破案了", "银弹", "翻车", "个人秀", "主场", "画风突变", "代价惨烈", "把 XX 打穿", "红利", "小彩蛋", "盯着看两秒"). State measurements, code behavior, and caveats plainly without hyping them up.
+- **No gratuitous trivia or symbol name-dropping**: Explain underlying mechanisms qualitatively at the level needed to understand the engineering tradeoff. Do not recite historical kernel symbol renames, exact internal filenames, standard paragraph numbers, or 19-digit integer constants just to sound thorough (e.g., skip "WRK `KiWaitTest` → `KiSignalSynchronizationObject`", `[thread.sema.cnt]/8`, or `9223372036854775807` when `PTRDIFF_MAX` suffices).
 - **Staccato one-sentence paragraphs**: Do not chop normal prose into dramatic single-sentence lines (`这不是文字游戏。\n\n错。\n\n它没有。`).
 - **Formulaic antithesis**: Avoid overusing “并非 A，而是 B / 不是 A，而是 B”, “表面上讲的是 X，实际上是 Y”, and “不仅……更……”.
 - **AI filler phrases**: Avoid “值得注意的是”, “总而言之”, “综上所述”, “换言之”, “一言以蔽之”, “本质上”, “核心在于”, “至关重要”, “显而易见”, “深入剖析”, “完美地/优雅地”.
