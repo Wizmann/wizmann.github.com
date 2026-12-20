@@ -172,11 +172,11 @@ WiscKey应该是“LSM-Tree + KV分离”思路的比较早期的论文，其中
 
 PingCAP的[Titan][8]是一个基于WiscKey思想的RocksDB KV分离存储引擎。后续可以参考其实现再了解更多的实现思路与细节。
 
-  [1]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-14/2021-08-14_18-00-50.png
+  [1]: /images/pic/21-08-14/2021-08-14_18-00-50.webp
   [2]: https://en.wikipedia.org/wiki/Goodput
-  [3]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-14/2021-08-14_23-08-54.png
-  [4]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-14/2021-08-14_23-42-44.png
-  [5]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-15/2021-08-15_16-02-21.png
-  [6]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-15/2021-08-15_00-11-06.png
-  [7]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-15/2021-08-15_12-20-02.png
+  [3]: /images/pic/21-08-14/2021-08-14_23-08-54.webp
+  [4]: /images/pic/21-08-14/2021-08-14_23-42-44.webp
+  [5]: /images/pic/21-08-15/2021-08-15_16-02-21.webp
+  [6]: /images/pic/21-08-15/2021-08-15_00-11-06.webp
+  [7]: /images/pic/21-08-15/2021-08-15_12-20-02.webp
   [8]: https://pingcap.com/zh/blog/titan-design-and-implementation

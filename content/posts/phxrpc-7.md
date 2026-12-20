@@ -37,7 +37,7 @@ aliases:
 
 GG。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-10-22/54117736.jpg)
+![](/images/pic/16-10-22/54117736.webp)
 
 ## 一个超级文件 - HshaServer
 

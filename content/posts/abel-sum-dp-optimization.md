@@ -72,7 +72,7 @@ $$
 
 可以将 $\sum a_i b_i$ 理解为“宽度为 $a_i$，高度为 $b_i$ 的矩形”所构成的总面积。Abel 求和的思想，相当于用一套更容易累加的方式来表达这些面积之和。
 
-![abel](/statistics/Abel.png)
+![abel](/statistics/Abel.webp)
 （图源：[Easymath-wiki][3]）
 
 ### 加法形式

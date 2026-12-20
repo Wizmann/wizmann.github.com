@@ -17,9 +17,9 @@ This is a small fidget toy I designed and 3D printed, with a rounded triangular 
 
 I printed it using PLA, which feels firm. Flexible materials like TPU might give a more silicone-like feel, though I haven’t tested that yet.
 
-![](/statistics/Press-Pad-3D-Model/Press-Pad.png)
+![](/statistics/Press-Pad-3D-Model/Press-Pad.webp)
 
-![](/statistics/Press-Pad-3D-Model/Press-Pad-real.png)
+![](/statistics/Press-Pad-3D-Model/Press-Pad-real.webp)
 
 * [Press-Pad.3mf](/statistics/Press-Pad-3D-Model/Press-Pad.3mf)
 * [Press-Pad.f3d](/statistics/Press-Pad-3D-Model/Press-Pad.f3d)

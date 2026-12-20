@@ -120,14 +120,14 @@ sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
 * [facebookincubator/mvfst][12]
 * [使用TCP时序图解释BBR拥塞控制算法的几个细节][14]
 
-  [1]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-16/2021-08-16_23-07-29.png
-  [2]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-17/2021-08-17_00-18-45.png
-  [3]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-17/2021-08-17_00-58-34.png
-  [4]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-17/2021-08-17_10-02-28.png
-  [5]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/21-08-17/2021-08-17_10-04-06.png
+  [1]: /images/pic/21-08-16/2021-08-16_23-07-29.webp
+  [2]: /images/pic/21-08-17/2021-08-17_00-18-45.webp
+  [3]: /images/pic/21-08-17/2021-08-17_00-58-34.webp
+  [4]: /images/pic/21-08-17/2021-08-17_10-02-28.webp
+  [5]: /images/pic/21-08-17/2021-08-17_10-04-06.webp
   [6]: https://blog.csdn.net/dog250/article/details/72042516
-  [7]: https://raw.githubusercontent.com/Wizmann/assets/6b0dcc0d2f7b2446ea0c3ca6faec29da6f28dc7e/wizmann-pic/21-08-17/image.png
-  [8]: https://raw.githubusercontent.com/Wizmann/assets/8a78e8e7c7193f4bf5d6de01997f21491f3794ab/wizmann-pic/21-08-17/Snipaste_2021-08-17_14-54-21.png
+  [7]: /images/pic/21-08-17/image.webp
+  [8]: /images/pic/21-08-17/Snipaste_2021-08-17_14-54-21.webp
   [9]: https://juejin.cn/post/6844904065759969287
   [10]: https://en.wikipedia.org/wiki/CUBIC_TCP
   [11]: https://queue.acm.org/detail.cfm?id=3022184

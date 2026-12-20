@@ -27,7 +27,7 @@ nosql数据库从本质上说，都属于ARS（Atomic Record Stores，“原子�
 2. Bw-Tree，一种基于B-Tree的树存储结构
 3. 基于日志的存储管理
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-8/19953353.jpg)
+![](/images/pic/17-12-8/19953353.webp)
 
 ## 在现代硬件上的Bw-Tree
 
@@ -69,11 +69,11 @@ Bw-Tree使用页式（paginated）存储管理与映射表解决了这个问题�
 
 ### 增量修改（Delta Updating）
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-10/18893113.jpg)
+![](/images/pic/17-12-10/18893113.webp)
 
 假设我们现在有数据`D`，当有修改请求`delta`到来时，我们可以将数据`D`**原地**修改为`D'`。也可以使用增量更新的方法将其保存为`delta + D`的形式。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-18/98762144.jpg)
+![](/images/pic/17-12-18/98762144.jpg)
 
 增量更新看起来比原地更新耗费了更多的内存，但其优势也非常明显。一是修改不需要对页加锁，可以使用CAS无锁方法安全的更新共享资源。二是不需要修改页内存，不会导致现有cache失效。
 
@@ -81,7 +81,7 @@ Bw-Tree使用页式（paginated）存储管理与映射表解决了这个问题�
 
 ### 弹性虚拟页（Elastic Virtual Pages）
 
-![image](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-10/91449803.jpg)
+![image](/images/pic/17-12-10/91449803.webp)
 
 > B+-Tree，图片来源：[B+ Trees Visualization](https://www.cs.usfca.edu/~galles/visualization/BPlusTree.html)
 
@@ -128,7 +128,7 @@ Bw-Tree的结构会在某些操作下进行改变，以维护其性质。结构�
 
 #### 子节点分裂
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-13/53138696.jpg)
+![](/images/pic/17-12-13/53138696.jpg)
 
 上图是Bw-Tree中的一部分，现在我们想分裂`PQ`节点为`P`和`Q`两个子节点。即大于某个值`KP`的数据全部迁移到新节点`Q`。
 
@@ -136,11 +136,11 @@ Bw-Tree的结构会在某些操作下进行改变，以维护其性质。结构�
 
 1. 先拷贝Q中的数据到一个新的数据页`Q'`，这一步并不会影响到其它的线程。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-13/52526691.jpg)
+![](/images/pic/17-12-13/52526691.jpg)
 
 2. 在P节点，使用CAS操作，添加分裂的信息Δ，标明该节点已经分裂，其中包含着`KP`的信息，所以当查询的Key大于`KP`时，会跳转到新节点`Q'`进行查询。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-13/7152787.jpg)
+![](/images/pic/17-12-13/7152787.jpg)
 
 #### 父节点更新
 
@@ -148,7 +148,7 @@ Bw-Tree的结构会在某些操作下进行改变，以维护其性质。结构�
 
 我们在父节点使用CAS操作添加一条修改增量（index term delta record）。当查询请求落在`Q`节点的范围内时，会直接跳转到`Q'`节点。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-13/29669418.jpg)
+![](/images/pic/17-12-13/29669418.jpg)
 
 #### 更新合并
 
@@ -160,7 +160,7 @@ Bw-Tree的结构会在某些操作下进行改变，以维护其性质。结构�
 
 在Bw-Tree数据减少时，我们为了避免过多的指针跳转，需要进行节点合并。节点合并比节点分裂复杂一点，所以需要一系列的原子操作来进行。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-14/37353459.jpg)
+![](/images/pic/17-12-14/37353459.jpg)
 
 1. 删除节点
 
@@ -168,13 +168,13 @@ Bw-Tree的结构会在某些操作下进行改变，以维护其性质。结构�
 
 > 这里有个猜测，在Q中原有的数据仍然是要到Q节点进行访问的。论文里没有说，通过常识推断一下应该如此。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-14/79837579.jpg)
+![](/images/pic/17-12-14/79837579.jpg)
 
 2. 合并子节点
 
 在`P`节点之前用CAS操作添加合并增量（node merge delta）。合并增量将`P`节点和`Q`节点从逻辑上合为一个，并且负责转发读写请求。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-14/81902381.jpg)
+![](/images/pic/17-12-14/81902381.jpg)
 
 #### 父节点更新
 
@@ -269,7 +269,7 @@ Bw-Tree使用PID访问逻辑页，当逻辑页位于磁盘中时，缓存层先�
 
 #### 增量链长度阈值对性能的影响
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-17/40340311.jpg)
+![](/images/pic/17-12-17/40340311.webp)
 
 增量链长度阈值影响触发页合并（consolidation）的频率。从图中我们做出如下推测：
 
@@ -280,7 +280,7 @@ Bw-Tree使用PID访问逻辑页，当逻辑页位于磁盘中时，缓存层先�
 
 #### 无锁环境下的更新失败
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-17/63409936.jpg)
+![](/images/pic/17-12-17/63409936.webp)
 
 数据中我们可以看出，Bw-Tree写入失败（Failed Updates）是非常少的。但是“综合”数据集的“页拆分失败”和“页合并失败”明显高于其它数据集。
 
@@ -288,7 +288,7 @@ Bw-Tree使用PID访问逻辑页，当逻辑页位于磁盘中时，缓存层先�
 
 #### 与传统B-Tree的比较
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-17/63409936.jpg)
+![](/images/pic/17-12-17/63409936.webp)
 
 Bw-Tree明显胜出，其原因有：
 
@@ -297,13 +297,13 @@ Bw-Tree明显胜出，其原因有：
 
 #### Bw-Tree与无锁跳表比较
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-17/63409936.jpg)
+![](/images/pic/17-12-17/63409936.webp)
 
 Bw-Tree仍然明显胜出，其原因归于Bw-Tree更友好使用了CPU cache。
 
 #### 缓存性能
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-12-17/63354469.jpg)
+![](/images/pic/17-12-17/63354469.webp)
 
 Bw-Tree的优势有：
 

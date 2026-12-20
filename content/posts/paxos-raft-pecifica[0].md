@@ -136,4 +136,4 @@ A：我再加
 [2]: https://book.douban.com/subject/26292004/
 [3]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/18-11-24/%E5%BE%AE%E4%BF%A1%E6%88%AA%E5%9B%BE_20181124152719.png
 [4]: https://lamport.azurewebsites.net/pubs/paxos-simple.pdf
-[5]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/18-11-25/split-vots.png
+[5]: /images/pic/18-11-25/split-vots.webp

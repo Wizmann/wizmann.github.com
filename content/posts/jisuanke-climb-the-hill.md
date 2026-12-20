@@ -43,7 +43,7 @@ for i in xrange(1, 21):
             break
 ```
 
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-10-27/1603729521727_2020-10-27_00-25-20.png)
+![](/images/pic/20-10-27/1603729521727_2020-10-27_00-25-20.webp)
 
 
 由上表我们可以知道，对于不同的t，我们可以使用不同的尝试次数以达到预期的胜率。

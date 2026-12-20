@@ -33,7 +33,7 @@ MESI 使用四种状态管理缓存行：
 
 ### 状态转移
 
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/24-03-31/1711876193915_Diagrama_MESI.gif)
+![](/images/pic/24-03-31/1711876193915_Diagrama_MESI.gif)
 
 - I 到 E：CPU 读取一个无效缓存行，且其他缓存没有副本时，从主存加载并转为独占。
 - I 到 S：CPU 读取一个无效缓存行，且其他缓存已有副本时，转为共享。

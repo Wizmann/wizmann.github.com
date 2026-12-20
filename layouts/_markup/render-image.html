@@ -1,0 +1,47 @@
+{{- /* Site-level Markdown image render hook:
+       1. Resolves page-bundle images and global assets/ images (/images/..., /statistics/...).
+       2. Auto-converts raster images (PNG/JPEG/BMP/TIFF) to WebP (q80, max width 1600px, no upscaling)
+          using Hugo's built-in libwebp when smaller or resized; preserves GIFs and already-sized WebPs.
+       3. Emits intrinsic width/height (prevents CLS) plus loading="lazy" decoding="async". */ -}}
+{{- $u := dict "Path" "" -}}
+{{- $parsed := try (urls.Parse .Destination) -}}
+{{- if not $parsed.Err }}{{ $u = $parsed.Value }}{{ end -}}
+{{- $src := .Destination -}}
+{{- $img := false -}}
+{{- if and $u.Path (not $u.Scheme) (not $u.Host) -}}
+  {{- if not (hasPrefix $u.Path "/") -}}
+    {{- with .PageInner.Resources.Get (strings.TrimPrefix "./" $u.Path) -}}
+      {{- $img = . -}}
+    {{- end -}}
+  {{- else -}}
+    {{- with resources.Get (strings.TrimPrefix "/" $u.Path) -}}
+      {{- $img = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $img -}}
+  {{- $sub := $img.MediaType.SubType -}}
+  {{- if in (slice "jpeg" "png" "bmp" "tiff" "webp") $sub -}}
+    {{- $maxW := 1600 -}}
+    {{- $needsResize := gt $img.Width $maxW -}}
+    {{- $isWebp := eq $sub "webp" -}}
+    {{- if or $needsResize (not $isWebp) -}}
+      {{- $spec := cond $needsResize (printf "resize %dx webp q80" $maxW) "webp q80" -}}
+      {{- $processed := $img.Process $spec -}}
+      {{- if or $needsResize (lt (len $processed.Content) (len $img.Content)) -}}
+        {{- $img = $processed -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $src = $img.RelPermalink -}}
+  {{- with $u.RawQuery }}{{ $src = printf "%s?%s" $src . }}{{ end -}}
+  {{- with $u.Fragment }}{{ $src = printf "%s#%s" $src . }}{{ end -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- if $img }}
+    {{- if in (slice "jpeg" "png" "gif" "webp" "bmp" "tiff") $img.MediaType.SubType }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }}
+  {{- end }} loading="lazy" decoding="async"
+  {{- with .Attributes.id }} id="{{ . }}"{{ end }}
+  {{- with .Attributes.class }} class="{{ . }}"{{ end }}>
+{{- /* Trim EOF */ -}}

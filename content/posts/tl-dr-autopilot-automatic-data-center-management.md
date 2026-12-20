@@ -18,7 +18,7 @@ Autopilot是微软用于运营大规模网络服务的数据中心自动化基�
 
 ## 系统概览
 
-![image.png](https://github.com/Wizmann/assets/blob/master/wizmann-pic/image_1703238379499_0.png?raw=true)
+![image.png](/images/pic/image_1703238379499_0.webp)
 
 Autopilot在强一致性和弱一致性之间做了区分：前者简化状态管理，后者有利于可用性。Device Manager是强一致性分布式状态机，保存系统应处于的状态（ground truth）以及更新状态的逻辑，通常部署在5至10台计算机上。副本之间使用Paxos达成一致，并通过批处理更新平衡延迟和吞吐量。
 
@@ -36,7 +36,7 @@ Autopilot在强一致性和弱一致性之间做了区分：前者简化状态�
 
 看门狗检测指定属性并向Device Manager报告故障。Device Manager集中控制自动修复，也限制同时进行修复的机器数量。
 
-![image.png](https://github.com/Wizmann/assets/blob/master/wizmann-pic/image_1703254394216_0.png?raw=true)
+![image.png](/images/pic/image_1703254394216_0.webp)
 
 ## 监控与IndexServing
 

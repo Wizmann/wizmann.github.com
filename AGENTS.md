@@ -4,7 +4,7 @@ This repository is Wizmann's personal blog (`https://wizmann.top/`), built with 
 
 ## Hard Rules
 
-1. **Never edit files inside `themes/anubis2/`**. All customization must stay in `hugo.toml` or `assets/css/custom.css`.
+1. **Never edit files inside `themes/anubis2/`**. All customization must stay in `hugo.toml`, `assets/`, or site-level `layouts/` overrides.
 2. **Never delete historical `aliases`** on migrated posts; they preserve legacy `/<slug>.html` URLs.
 3. **Keep `draft: true` on unfinished posts**; production builds exclude drafts.
 4. **Fact-check before publishing**: Avoid introducing factual, mathematical, or code errors. If an original source itself has an error or dubious claim, verify it, explicitly point it out, and cite supporting evidence.
@@ -17,8 +17,10 @@ This repository is Wizmann's personal blog (`https://wizmann.top/`), built with 
 
 - `hugo.toml` — Site & theme configuration (`[params.anubis2]`, menus, Goldmark math passthrough, Chroma highlight).
 - `assets/css/custom.css` — Minimal CSS overrides (wider `.container`, CJK line-height).
+- `assets/images/` & `assets/statistics/` — Blog post images (WebP / GIF) processed by Hugo's built-in `libwebp` via `layouts/_markup/render-image.html`.
+- `layouts/` — Site-level Hugo template overrides (e.g., `layouts/_markup/render-image.html` for automatic WebP compression & lazy loading, `layouts/_partials/feat-comments/disqus.html` for legacy Pelican Disqus identifiers).
 - `content/posts/` — Blog articles (`<slug>.md` or page bundle `<slug>/index.md`).
-- `static/statistics/` — Static assets & downloads served at `/statistics/...`.
+- `static/statistics/` — Non-image static downloads (`.3mf`, `.f3d`, etc.) served at `/statistics/...`.
 - `static/CNAME` — Custom domain (`wizmann.top`) for GitHub Pages.
 - `themes/anubis2/` — Pinned Git Submodule (read-only).
 - `.github/workflows/static.yml` — GitHub Pages CI (pinned Hugo binary version).
@@ -46,6 +48,16 @@ summary: ""        # Optional custom summary
 - Local preview (including drafts): `hugo server -D`
 - Production build check: `hugo --gc --minify`
 - Clone with theme submodule: `git submodule update --init --recursive`
+
+## Image & Asset Optimization
+
+1. **Host images locally, never external hotlinks**: Store post images inside `assets/images/<slug>/` (referenced as `/images/<slug>/...`) or inside a Hugo page bundle (`content/posts/<slug>/`). Do **not** hotlink `raw.githubusercontent.com` or third-party image hosts—local assets avoid slow redirects and dead links.
+2. **Automatic WebP compression via Hugo**: `layouts/_markup/render-image.html` uses Hugo's built-in `libwebp` (no external tools required) to automatically:
+   - Resize raster images wider than **1600px** down to `1600px` (never upscaling);
+   - Convert PNG/JPEG/BMP/TIFF to **WebP (`q80`)** whenever the WebP output is smaller (animated `.gif` files are preserved untouched);
+   - Emit intrinsic `width`/`height` attributes plus `loading="lazy" decoding="async"`.
+3. **Keep the Git repository lean**: Prefer committing already-compressed **WebP** images (max width `1600px`, target ≤ `300 KB` per image) instead of multi-megabyte raw screenshots. When adding raw `.png`/`.jpg` screenshots, either pre-convert to WebP or copy Hugo's generated WebP from `public/` back into `assets/` and update the Markdown path to `.webp`.
+4. **Non-image downloads**: Keep binary downloads (`.3mf`, `.f3d`, `.pdf`, etc.) in `static/statistics/` so they are served as-is at `/statistics/...`.
 
 ## Writing Style Guide (Wizmann Voice)
 

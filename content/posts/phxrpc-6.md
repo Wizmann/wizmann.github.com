@@ -114,7 +114,7 @@ backlog意为内核为相应套接字排队的最大连接个数。内核为任�
 
 上一张女神的图：
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-10-19/89151689.jpg)
+![](/images/pic/16-10-19/89151689.webp)
 
 没啦~
 

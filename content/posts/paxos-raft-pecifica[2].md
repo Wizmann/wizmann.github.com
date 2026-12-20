@@ -40,7 +40,7 @@ PacificA使用了主从同步模型，用户的读写请求都会发往主节点
 
 所以对于一个节点，总会有:      
 
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/19-02-18/1902180052.PNG)
+![](/images/pic/19-02-18/1902180052.webp)
 
 ### 全局配置管理器
 

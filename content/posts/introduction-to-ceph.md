@@ -117,7 +117,7 @@ CephFS的扩展性的关键之一，在于元信息子系统的扩展性。CephF
 
 维护目录树结构的优势在于利用了文件系统的局部性（locality），可以方便的进行预取（prefetch）。动态的树划分，可以保证元信息可以线性增长，以保持高可扩展性。
 
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-11-29/2020-11-29_18-53-09.png)
+![](/images/pic/20-11-29/2020-11-29_18-53-09.webp)
 
 ## 写在最后
 
@@ -135,10 +135,10 @@ Ceph相关的书籍以实践居多，只推荐[Learning Ceph][3]。
 * [从一致性 hash 到 ceph crush][ref-consistent-hash-and-ceph]
 * [Ceph Publications](https://ceph.io/publications/)
 
-[ceph-3-in-1]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-11-28/2020-11-28_22-04-49.png
-[rados]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-11-28/2020-11-28_22-24-56.png
-[rados-mon]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-11-28/2020-11-28_22-48-10.png
-[pg-osds]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-11-28/2020-11-28_23-00-51.png
+[ceph-3-in-1]: /images/pic/20-11-28/2020-11-28_22-04-49.webp
+[rados]: /images/pic/20-11-28/2020-11-28_22-24-56.webp
+[rados-mon]: /images/pic/20-11-28/2020-11-28_22-48-10.webp
+[pg-osds]: /images/pic/20-11-28/2020-11-28_23-00-51.webp
 [consistent-hash]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-11-28/2020-11-28_23-17-20.png
 [consistent-hash-2]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-11-28/2020-11-28_23-40-26.png
 [osds-tree]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/20-11-29/2020-11-29_00-49-28.png

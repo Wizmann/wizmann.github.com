@@ -82,5 +82,5 @@ public:
 ```
 
   [1]: http://book.douban.com/subject/19952400/
-  [2]: https://github.com/Wizmann/assets/raw/master/wizmann-tk-pic/blog-world-at-war.png
+  [2]: /images/tk-pic/blog-world-at-war.webp
   [3]: https://github.com/Wizmann/assets/raw/master/wizmann-tk-pic/blog-spanning-tree.png

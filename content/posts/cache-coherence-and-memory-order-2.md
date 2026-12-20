@@ -46,7 +46,7 @@ Leslie Lamport 在 1979 年的论文中给出了顺序一致性的定义：执�
 
 释放一致性在弱一致性的基础上引入 acquire 和 release 原语。acquire 后面的读写不能被重排到它之前，release 前面的读写不能被重排到它之后，可用于协调共享数据的访问。
 
-![](https://raw.githubusercontent.com/Wizmann/assets/38b192183bdefe1e658707d505a5263f12e4ba34/wizmann-pic/image_1724584827296_0.png)
+![](/images/pic/image_1724584827296_0.webp)
 
 不同模型对操作顺序的约束不同，使用时需要结合目标平台和程序的同步需求来考虑。
 
@@ -76,7 +76,7 @@ Leslie Lamport 在 1979 年的论文中给出了顺序一致性的定义：执�
 
 ### x86 Total Store Order
 
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/24-09-01/1725159498577_mem-tso_1723970692408_0.png)
+![](/images/pic/24-09-01/1725159498577_mem-tso_1723970692408_0.webp)
 
 Store Buffer 暂存写操作，使处理器不必等写入完成就能继续执行。处理器可以从自己的 Store Buffer 读取尚未提交的值，而其他处理器暂时看不到该值。对于 x86-TSO，这里列出几条顺序规则：
 
@@ -101,20 +101,20 @@ exists
 
 #### 结果 1
 
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/24-09-01/1725159921512_graph3_1725095884015_0.png)
+![](/images/pic/24-09-01/1725159921512_graph3_1725095884015_0.webp)
 
 这个结果可以按各处理器的程序顺序解释。图中的 po 是 Program Order，表示程序顺序；rf 是 Reads-From，表示读操作读自哪个写操作。
 
 #### 结果 2 和结果 3
 
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/24-09-01/1725160079968_graph1_1725098202554_0.png)
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/24-09-01/1725160089725_graph2_1725098310293_0.png)
+![](/images/pic/24-09-01/1725160079968_graph1_1725098202554_0.webp)
+![](/images/pic/24-09-01/1725160089725_graph2_1725098310293_0.webp)
 
 两个结果是对称的。图中的 fr（From-Read）表示读操作读到的值随后被另一个写操作覆盖。对应的观察结果可能来自不同线程的执行顺序，也可能涉及内存模型允许的顺序。
 
 #### 结果 4
 
-![](https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/24-09-01/1725160171251_graph0_1725099005660_0.png)
+![](/images/pic/24-09-01/1725160171251_graph0_1725099005660_0.webp)
 
 两个线程都读到初始值零。每个线程的读操作看起来都越过了自己的写操作，这是 StoreLoad 乱序带来的结果。
 

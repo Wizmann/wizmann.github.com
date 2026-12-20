@@ -295,6 +295,6 @@ MIT的这个课程还有基于raft实现kv storage的项目，后续如果有时
 
   [1]: https://pdos.csail.mit.edu/6.824/labs/lab-raft.html
   [2]: https://raft.github.io/raft.pdf
-  [3]: https://raw.githubusercontent.com/Wizmann/assets/3f1056d6f142755204092fb89a474dc964608bab/wizmann-pic/2019-05-02_14-40-52.png
+  [3]: /images/pic/2019-05-02_14-40-52.webp
   [4]: https://github.com/Wizmann/assets/blob/master/wizmann-pic/19-05-02/raft-hints.md
-  [5]: https://raw.githubusercontent.com/Wizmann/assets/e35dd59aa533ddd19065f070dcb85a3734cc035d/wizmann-pic/19-05-02/2019-05-02_21-37-14.png
+  [5]: /images/pic/19-05-02/2019-05-02_21-37-14.webp

@@ -187,7 +187,7 @@ Paxos的亮点在于把复杂的东西说简单了。而Raft的亮点是把简�
 大胆猜测是因为有足够的理解能力，有额外的带宽去发问？这是一个有意思的问题。
 
 [1]: https://lamport.azurewebsites.net/pubs/paxos-simple.pdf
-[2]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/18-12-02/Snipaste_2018-12-02_17-34-59.png
-[3]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/18-12-02/Snipaste_2018-12-02_22-02-45.png
-[4]: https://raw.githubusercontent.com/Wizmann/assets/master/wizmann-pic/18-12-02/Snipaste_2018-12-02_22-12-50.png
+[2]: /images/pic/18-12-02/Snipaste_2018-12-02_17-34-59.webp
+[3]: /images/pic/18-12-02/Snipaste_2018-12-02_22-02-45.png
+[4]: /images/pic/18-12-02/Snipaste_2018-12-02_22-12-50.png
 [5]: https://pdos.csail.mit.edu/6.824/labs/lab-raft.html

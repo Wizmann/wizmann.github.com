@@ -13,7 +13,7 @@ aliases:
 
 ## 什么是 Metaprogramming (元编程)
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/17-2-15/1418894-file_1487139497158_1868c.jpg)
+![](/images/pic/17-2-15/1418894-file_1487139497158_1868c.webp)
 
 元编程从字面上理解就是“能处理程序的程序”。
 

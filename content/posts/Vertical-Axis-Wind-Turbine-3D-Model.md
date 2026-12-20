@@ -19,7 +19,7 @@ This vertical axis wind turbine (VAWT) model has twisted blades and can be print
 
 It was made in Fusion 360. Both the .f3d source file and a .3mf file for slicing are included.
 
-![](/statistics/Vertical-Axis-Wind-Turbine-3D-Model/mini风力发电机.png)
+![](/statistics/Vertical-Axis-Wind-Turbine-3D-Model/mini风力发电机.webp)
 
 * [mini风力发电机.3mf](/statistics/Vertical-Axis-Wind-Turbine-3D-Model/mini风力发电机.3mf)
 * [mini风力发电机.f3d](/statistics/Vertical-Axis-Wind-Turbine-3D-Model/mini风力发电机.f3d)

@@ -16,7 +16,7 @@ aliases:
 
 `Run()`函数（其实我觉得叫Register或Activate会更好）首先声明了两个单向的pipe：`pipe_fds_`，从[文档][1]中我们可以知道`pipe_fds_[0]`是读管道，而`pipe_fds_[1]`是写管道。这里有一丁点反直觉，就是pipe拿了两个fd，但是仍旧是单工的。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-10-16/2335602.jpg)
+![](/images/pic/16-10-16/2335602.webp)
 
 然后将读fd设为`O_NONBLOCK`以供epoll调度，最后将`Func()`函数传入`scheduler_`中。
 
@@ -37,7 +37,7 @@ aliases:
 
 在其它的代码中，也没有调用个函数的地方，我觉得这个函数是开发者忘记删了。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-10-16/85921046.jpg)
+![](/images/pic/16-10-16/85921046.webp)
 
 ### 远古智慧 — CreateSocket
 
@@ -59,11 +59,11 @@ aliases:
 
 所以，由此可见，这个循环即是事件驱动的，又是轮询的。然而这两种模型，居然能写在一个函数里，真是令人印象深刻。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-10-16/4157866.jpg)
+![](/images/pic/16-10-16/4157866.webp)
 
 下面的`DealwithTimeout`函数处理了一下超时的协程，并且更新了`next_timeout`变量。然而这个变量因为众所周知的原因，并没有什么卵用。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-10-16/4157866.jpg)
+![](/images/pic/16-10-16/4157866.webp)
 
 ## Poll来Poll去 — 一堆epoll函数的封装
 
@@ -77,7 +77,7 @@ aliases:
 
 整体的工作流可以参考下图。
 
-![image](https://github.com/Wizmann/assets/raw/master/wizmann-pic/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202016-10-16%2021.33.48.png)
+![image](/images/pic/屏幕快照-2016-10-16-21.33.48.webp)
 
 ### UThreadPoll(2) - 边缘触发和水平触发
 
@@ -99,7 +99,7 @@ epoll有两种触发模式，边缘触发(edge-trigger, ET)和水平触发(level
 
 这个函数比较绕，不过有一个好消息 —— 这个函数也没有被其它地方调用过。不过这种`cascaded epoll`的技巧确实是让人耳目一新。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-10-16/4157866.jpg)
+![](/images/pic/16-10-16/4157866.webp)
 
 ### 延时执行 - UThreadWait
 
@@ -128,7 +128,7 @@ void UThreadWait(UThreadSocket_t & socket, int timeout_ms) {
 
 然后因为在行文中，可能追求了过多的逗比感，对原代码调侃了几句。并没有什么恶意，如果哪里说的不对，欢迎拍砖。
 
-![image](https://github.com/Wizmann/assets/raw/master/wizmann-pic/IMG_20161017_012107.jpg)
+![image](/images/pic/IMG_20161017_012107.webp)
 
 佛祖保佑，永无Bug。
 

@@ -14,9 +14,9 @@ aliases:
 
 容斥原理是一种计数手段。例如在下图中，我们想**不重复、不遗漏**的求出包含在ABC三个集合中所包含的元素的个数，应该使用怎么样的方法呢？
 
-![image](https://raw.githubusercontent.com/Wizmann/assets/master/blog/181007-Inclusion-exclusion-principle/500px-Inclusion-exclusion.svg.png)
+![image](/images/blog/181007-Inclusion-exclusion-principle/500px-Inclusion-exclusion.svg.webp)
 
-![formula](https://github.com/Wizmann/assets/raw/master/blog/181007-Inclusion-exclusion-principle/formula.PNG)
+![formula](/images/blog/181007-Inclusion-exclusion-principle/formula.webp)
 
 这个问题对于我们来说并不陌生，当然也并不困难。直观的方法是把所有的元素计数，再把重复的元素排除出去。这种计数的方法，有“容”有“斥”，我们讲其称做“容斥原理”。
 

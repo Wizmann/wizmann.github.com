@@ -177,5 +177,5 @@ F18 & p::SendInput {)}
 
 感觉自己程序员当不下去之后，可以去电子厂上班了（做梦
 
-[1]: https://github.com/Wizmann/assets/blob/df8691c2f4385919f024b7200a875485a8d0fb8b/wizmann-tk-pic/Snipaste_2021-04-08_00-23-08.png?raw=true
-[2]: https://github.com/Wizmann/assets/blob/abaecd1c3cc70e5860fb459345686eae18245580/wizmann-tk-pic/WeChat%20Image_20210408004402.jpg?raw=true
+[1]: /images/tk-pic/Snipaste_2021-04-08_00-23-08.webp
+[2]: /images/tk-pic/WeChat-Image_20210408004402.webp

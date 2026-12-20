@@ -115,22 +115,22 @@ aliases:
 ![][17]
 
 
-[1]: /statistics/LED001-alternative/deng-zuo-led001.png
+[1]: /statistics/LED001-alternative/deng-zuo-led001.webp
 [2]: https://makerworld.com.cn/zh/models/637818-led001deng-gua-pei-di-zuo?from=search#profileId-576969
-[3]: /statistics/LED001-alternative/deng-zuo-led001-D18.png
+[3]: /statistics/LED001-alternative/deng-zuo-led001-D18.webp
 [4]: /statistics/LED001-alternative/led001%E5%BA%95%E5%BA%A7-D18.3mf
-[5]: /statistics/LED001-alternative/dengban-D33.png
-[6]: /statistics/LED001-alternative/dengban-3mf-D33.png
+[5]: /statistics/LED001-alternative/dengban-D33.webp
+[6]: /statistics/LED001-alternative/dengban-3mf-D33.webp
 [7]: https://makerworld.com.cn/zh/models/1099900-lian-yi-tai-deng-tao-jian-ban?from=search#profileId-1148153
-[8]: /statistics/LED001-alternative/lianyi-components.png
-[9]: /statistics/LED001-alternative/lianyi-light.png
-[10]: /statistics/LED001-alternative/lianyi-3mf.png
+[8]: /statistics/LED001-alternative/lianyi-components.webp
+[9]: /statistics/LED001-alternative/lianyi-light.webp
+[10]: /statistics/LED001-alternative/lianyi-3mf.webp
 [11]: https://www.bilibili.com/video/BV1pjPiekEqP/
-[12]: /statistics/LED001-alternative/copy-model-step1.png
-[13]: /statistics/LED001-alternative/copy-model-step2.png
-[14]: /statistics/LED001-alternative/copy-model-step3.png
-[15]: /statistics/LED001-alternative/copy-model-step4.png
-[16]: /statistics/LED001-alternative/sample1.png
-[17]: /statistics/LED001-alternative/sample2.png
+[12]: /statistics/LED001-alternative/copy-model-step1.webp
+[13]: /statistics/LED001-alternative/copy-model-step2.webp
+[14]: /statistics/LED001-alternative/copy-model-step3.webp
+[15]: /statistics/LED001-alternative/copy-model-step4.webp
+[16]: /statistics/LED001-alternative/sample1.webp
+[17]: /statistics/LED001-alternative/sample2.webp
 [18]: https://makerworld.com.cn/zh/models/1166865-ling-hun-huo-yan-deng-led-deng-tao-jian-mh001?from=search#profileId-1232590
 [19]: https://makerworld.com.cn/zh/models/676999-diao-guang-di-zuo-001ledxi-lie-tong-yong?from=search#profileId-622765

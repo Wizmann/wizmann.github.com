@@ -85,7 +85,7 @@ void Timer :: MsSleep(const int time_ms) {
 
 因为他们没写测试啊！
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-9-29/12309965.jpg)
+![](/images/pic/16-9-29/12309965.webp)
 
 ## 补充
 
@@ -97,6 +97,6 @@ void Timer :: MsSleep(const int time_ms) {
 
 这。。。
 
-![](https://github.com/Wizmann/assets/raw/master/wizmann-pic/16-9-29/43591449.jpg)
+![](/images/pic/16-9-29/43591449.webp)
 
 [1]: http://stackoverflow.com/questions/13263277/difference-between-stdsystem-clock-and-stdsteady-clock
