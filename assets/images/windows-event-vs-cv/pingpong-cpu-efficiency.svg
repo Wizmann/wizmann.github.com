@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="232" viewBox="0 0 1018 232" role="img" aria-label="图 3  双线程立即乒乓：吞吐与单次均摊 CPU（3 次中位数）">
+<style>
+svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --track:#f2f3f5;
+      --s1:#257de0; --s2:#f47230; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --track:#262626;
+        --s1:#338ced; --s2:#e76624; }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.ptitle { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.lab { fill: var(--ink); font-size: 12px; }
+.glabel { fill: var(--ink2); font-size: 12px; }
+.val { fill: var(--ink); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.win { fill: var(--s2); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.div { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 3; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1018" height="232" rx="8"/>
+<text class="title" x="24" y="32">图 3  双线程立即乒乓：吞吐与单次交接 CPU 开销（3 次中位数）</text>
+<text class="sub" x="24" y="52">高频交接下，条件变量不仅吞吐高出 28 倍，均摊到单次来回的 CPU 消耗反而比 Event 省近 10 倍</text>
+<rect x="24" y="70" width="14" height="10" rx="2" fill="var(--s1)"/>
+<text class="lab" x="44" y="79">Event（自动重置）</text>
+<rect x="180" y="70" width="14" height="10" rx="2" fill="var(--s2)"/>
+<text class="lab" x="200" y="79">CV + mutex</text>
+<line class="div" x1="509" y1="98" x2="509" y2="214"/>
+<text class="ptitle" x="24" y="114">吞吐（来回次数 / 秒，越高越好）</text>
+<text class="glabel" x="24" y="140">Event</text>
+<text class="val" x="476" y="140" text-anchor="end">3.47 万/s</text>
+<rect x="24" y="146" width="452" height="15" rx="3" fill="var(--track)"/>
+<rect x="24" y="146" width="13.6" height="15" rx="3" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="glabel" x="24" y="186">CV + mutex</text>
+<text class="win" x="476" y="186" text-anchor="end">96.4 万/s（高 28 倍）</text>
+<rect x="24" y="192" width="452" height="15" rx="3" fill="var(--track)"/>
+<rect x="24" y="192" width="379.0" height="15" rx="3" fill="var(--s2)" fill-opacity="0.92"/>
+<text class="ptitle" x="542" y="114">单次来回均摊 CPU 时间（越低越省）</text>
+<text class="glabel" x="542" y="140">Event</text>
+<text class="val" x="994" y="140" text-anchor="end">19.0 µs</text>
+<rect x="542" y="146" width="452" height="15" rx="3" fill="var(--track)"/>
+<rect x="542" y="146" width="373.4" height="15" rx="3" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="glabel" x="542" y="186">CV + mutex</text>
+<text class="win" x="994" y="186" text-anchor="end">2.0 µs（省 9.5 倍）</text>
+<rect x="542" y="192" width="452" height="15" rx="3" fill="var(--track)"/>
+<rect x="542" y="192" width="39.3" height="15" rx="3" fill="var(--s2)" fill-opacity="0.92"/>
+</svg>

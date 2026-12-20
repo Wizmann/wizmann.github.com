@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="376" viewBox="0 0 1018 376" role="img" aria-label="图 6  广播场景：手动重置 Event 与 CV notify_all 耗时对比（线性刻度，3 次中位数）">
+<style>
+svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+      --s1:#257de0; --s2:#f47230; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+        --s1:#338ced; --s2:#e76624; }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.ptitle { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.glabel { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+.lab { fill: var(--ink); font-size: 12px; }
+.val { fill: var(--ink); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ratio { fill: var(--ink2); font-size: 11px; }
+.tick { font-variant-numeric: tabular-nums; font-size: 11px; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.sep { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 3; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1018" height="376" rx="8"/>
+<text class="title" x="24" y="32">图 6  广播场景：手动重置 Event 与 CV notify_all（线性刻度）</text>
+<text class="sub" x="24" y="52">左：最后一个等待线程返回 P50（人数越多优势越明显，但并非处处 3 倍）；右：64 线程广播时，首个返回反而是 CV 更快</text>
+<rect x="24" y="70" width="14" height="10" rx="2" fill="var(--s1)"/>
+<text class="lab" x="44" y="79">手动重置 Event（SetEvent）</text>
+<rect x="235" y="70" width="14" height="10" rx="2" fill="var(--s2)"/>
+<text class="lab" x="255" y="79">CV + mutex（notify_all）</text>
+<text class="ptitle" x="160" y="110">最后一个线程返回 P50（4 / 8 / 64 等待线程）</text>
+<line class="grid" x1="160.0" y1="122" x2="160.0" y2="336"/>
+<text class="tick" x="160.0" y="352" text-anchor="middle">0µs</text>
+<line class="grid" x1="240.0" y1="122" x2="240.0" y2="336"/>
+<text class="tick" x="240.0" y="352" text-anchor="middle">150µs</text>
+<line class="grid" x1="320.0" y1="122" x2="320.0" y2="336"/>
+<text class="tick" x="320.0" y="352" text-anchor="middle">300µs</text>
+<line class="grid" x1="400.0" y1="122" x2="400.0" y2="336"/>
+<text class="tick" x="400.0" y="352" text-anchor="middle">450µs</text>
+<line class="grid" x1="480.0" y1="122" x2="480.0" y2="336"/>
+<text class="tick" x="480.0" y="352" text-anchor="middle">600µs</text>
+<line class="axis" x1="160" y1="122" x2="160" y2="336"/>
+<text class="glabel" x="24" y="156">4 个等待线程</text>
+<text class="ratio" x="24" y="173">CV 慢 1.56 倍</text>
+<rect x="160" y="140" width="11.8" height="15" rx="2.5" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="177.8" y="152">22.1 µs</text>
+<rect x="160" y="161" width="18.5" height="15" rx="2.5" fill="var(--s2)" fill-opacity="0.9"/>
+<text class="val" x="184.5" y="173">34.6 µs</text>
+<line class="sep" x1="24" y1="194" x2="480" y2="194"/>
+<text class="glabel" x="24" y="226">8 个等待线程</text>
+<text class="ratio" x="24" y="243">CV 慢 1.98 倍</text>
+<rect x="160" y="210" width="16.6" height="15" rx="2.5" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="182.6" y="222">31.1 µs</text>
+<rect x="160" y="231" width="32.9" height="15" rx="2.5" fill="var(--s2)" fill-opacity="0.9"/>
+<text class="val" x="198.9" y="243">61.7 µs</text>
+<line class="sep" x1="24" y1="264" x2="480" y2="264"/>
+<text class="glabel" x="24" y="296">64 个等待线程</text>
+<text class="ratio" x="24" y="313">CV 慢 2.92 倍</text>
+<rect x="160" y="280" width="83.6" height="15" rx="2.5" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="249.6" y="292">156.7 µs</text>
+<rect x="160" y="301" width="243.6" height="15" rx="2.5" fill="var(--s2)" fill-opacity="0.9"/>
+<text class="val" x="409.6" y="313">456.7 µs</text>
+<text class="ptitle" x="640" y="110">64 等待线程广播拆解（P50）</text>
+<line class="grid" x1="640.0" y1="122" x2="640.0" y2="336"/>
+<text class="tick" x="640.0" y="352" text-anchor="middle">0µs</text>
+<line class="grid" x1="720.0" y1="122" x2="720.0" y2="336"/>
+<text class="tick" x="720.0" y="352" text-anchor="middle">150µs</text>
+<line class="grid" x1="800.0" y1="122" x2="800.0" y2="336"/>
+<text class="tick" x="800.0" y="352" text-anchor="middle">300µs</text>
+<line class="grid" x1="880.0" y1="122" x2="880.0" y2="336"/>
+<text class="tick" x="880.0" y="352" text-anchor="middle">450µs</text>
+<line class="grid" x1="960.0" y1="122" x2="960.0" y2="336"/>
+<text class="tick" x="960.0" y="352" text-anchor="middle">600µs</text>
+<line class="axis" x1="640" y1="122" x2="640" y2="336"/>
+<text class="glabel" x="538" y="156">第一个返回</text>
+<text class="ratio" x="538" y="173">CV 更快</text>
+<rect x="640" y="140" width="24.7" height="15" rx="2.5" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="670.7" y="152">46.3 µs</text>
+<rect x="640" y="161" width="7.7" height="15" rx="2.5" fill="var(--s2)" fill-opacity="0.9"/>
+<text class="val" x="653.7" y="173">14.5 µs</text>
+<line class="sep" x1="538" y1="194" x2="960" y2="194"/>
+<text class="glabel" x="538" y="226">最后一个返回</text>
+<text class="ratio" x="538" y="243">Event 更快</text>
+<rect x="640" y="210" width="83.6" height="15" rx="2.5" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="729.6" y="222">156.7 µs</text>
+<rect x="640" y="231" width="243.6" height="15" rx="2.5" fill="var(--s2)" fill-opacity="0.9"/>
+<text class="val" x="889.6" y="243">456.7 µs</text>
+<line class="sep" x1="538" y1="264" x2="960" y2="264"/>
+<text class="glabel" x="538" y="296">通知方返回</text>
+<text class="ratio" x="538" y="313">Event 更快</text>
+<rect x="640" y="280" width="84.6" height="15" rx="2.5" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="730.6" y="292">158.7 µs</text>
+<rect x="640" y="301" width="239.2" height="15" rx="2.5" fill="var(--s2)" fill-opacity="0.9"/>
+<text class="val" x="885.2" y="313">448.5 µs</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="350" viewBox="0 0 1018 350" role="img" aria-label="图 7  WSL2 Linux 对照：双线程立即乒乓来回 P50 与 P99（对数刻度）">
+<style>
+svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+      --p50:#00b894; --p99:#f47230; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+        --p50:#00a888; --p99:#e76624; }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.glabel { fill: var(--ink); font-size: 12.5px; font-weight: 500; }
+.lab { fill: var(--ink); font-size: 12px; }
+.val { fill: var(--ink); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tick { font-variant-numeric: tabular-nums; font-size: 11px; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1018" height="350" rx="8"/>
+<text class="title" x="24" y="32">图 7  WSL2 Linux 对照：双线程立即乒乓来回 P50 与 P99（对数刻度）</text>
+<text class="sub" x="24" y="52">不自旋的三种阻塞原语 P50 全部重合在 109µs；std::atomic::wait 靠内置短自旋把 P50 压到 418ns，但没接住的 P99 仍回到 131µs</text>
+<rect x="24" y="70" width="14" height="10" rx="2" fill="var(--p50)"/>
+<text class="lab" x="44" y="79">来回 P50（3 次中位数）</text>
+<rect x="200" y="70" width="14" height="10" rx="2" fill="var(--p99)"/>
+<text class="lab" x="220" y="79">来回 P99（3 次中位数）</text>
+<line class="grid" x1="265.0" y1="104" x2="265.0" y2="308"/>
+<text class="tick" x="265.0" y="324" text-anchor="middle">100ns</text>
+<line class="grid" x1="448.8" y1="104" x2="448.8" y2="308"/>
+<text class="tick" x="448.8" y="324" text-anchor="middle">1µs</text>
+<line class="grid" x1="632.6" y1="104" x2="632.6" y2="308"/>
+<text class="tick" x="632.6" y="324" text-anchor="middle">10µs</text>
+<line class="grid" x1="816.4" y1="104" x2="816.4" y2="308"/>
+<text class="tick" x="816.4" y="324" text-anchor="middle">100µs</text>
+<line class="grid" x1="944.8" y1="104" x2="944.8" y2="308"/>
+<text class="tick" x="944.8" y="324" text-anchor="middle">500µs</text>
+<line class="axis" x1="265" y1="104" x2="265" y2="308"/>
+<text class="glabel" x="24" y="128">futex（不主动自旋）</text>
+<rect x="265" y="111" width="558.3" height="12" rx="2" fill="var(--p50)" fill-opacity="0.9"/>
+<text class="val" x="829.3" y="121">109.1 µs</text>
+<rect x="265" y="125" width="598.8" height="12" rx="2" fill="var(--p99)" fill-opacity="0.88"/>
+<text class="val" x="869.8" y="135">181.2 µs</text>
+<text class="glabel" x="24" y="168">std::condition_variable（pthread）</text>
+<rect x="265" y="151" width="558.3" height="12" rx="2" fill="var(--p50)" fill-opacity="0.9"/>
+<text class="val" x="829.3" y="161">109.1 µs</text>
+<rect x="265" y="165" width="597.9" height="12" rx="2" fill="var(--p99)" fill-opacity="0.88"/>
+<text class="val" x="868.9" y="175">179.2 µs</text>
+<text class="glabel" x="24" y="208">eventfd</text>
+<rect x="265" y="191" width="558.3" height="12" rx="2" fill="var(--p50)" fill-opacity="0.9"/>
+<text class="val" x="829.3" y="201">109.1 µs</text>
+<rect x="265" y="205" width="599.7" height="12" rx="2" fill="var(--p99)" fill-opacity="0.88"/>
+<text class="val" x="870.7" y="215">183.3 µs</text>
+<text class="glabel" x="24" y="248">libstdc++ std::atomic::wait</text>
+<rect x="265" y="231" width="114.2" height="12" rx="2" fill="var(--p50)" fill-opacity="0.9"/>
+<text class="val" x="385.2" y="241">418 ns</text>
+<rect x="265" y="245" width="572.6" height="12" rx="2" fill="var(--p99)" fill-opacity="0.88"/>
+<text class="val" x="843.6" y="255">130.6 µs</text>
+<text class="glabel" x="24" y="288">自旋最多 20µs + futex</text>
+<rect x="265" y="271" width="88.2" height="12" rx="2" fill="var(--p50)" fill-opacity="0.9"/>
+<text class="val" x="359.2" y="281">302 ns</text>
+<rect x="265" y="285" width="111.8" height="12" rx="2" fill="var(--p99)" fill-opacity="0.88"/>
+<text class="val" x="382.8" y="295">406 ns</text>
+</svg>

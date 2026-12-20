@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="310" viewBox="0 0 1018 310" role="img" aria-label="图 5  生产消费队列：中负载 P50 与 P99 反转，以及三次中位数隐藏的单轮尖刺">
+<style>
+svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+      --s1:#257de0; --s2:#f47230; --s3:#00b894; --hi:#d63031; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+        --s1:#338ced; --s2:#e76624; --s3:#00a888; --hi:#ff6b6b; }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.ptitle { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.glabel { fill: var(--ink); font-size: 12.5px; font-weight: 600; }
+.gsub { fill: var(--ink2); font-size: 11px; }
+.lab { fill: var(--ink); font-size: 12px; }
+.val { fill: var(--ink); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.val-hi { fill: var(--hi); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tick { font-variant-numeric: tabular-nums; font-size: 11px; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.div { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 3; }
+.sep { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 3; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1018" height="310" rx="8"/>
+<text class="title" x="24" y="32">图 5  生产消费队列：P50 与 P99 反转，以及被中位数隐藏的单轮毛刺</text>
+<text class="sub" x="24" y="52">左：2 生产 + 4 消费（固定 24 万任务/秒，消费端利用率约 60%）；右：1 生产 + 8 消费，WaitOnAddress 三次运行的 P99 差异</text>
+<rect x="24" y="70" width="14" height="10" rx="2" fill="var(--s2)"/>
+<text class="lab" x="44" y="79">CV + mutex</text>
+<rect x="145" y="70" width="14" height="10" rx="2" fill="var(--s1)"/>
+<text class="lab" x="165" y="79">Event</text>
+<rect x="230" y="70" width="14" height="10" rx="2" fill="var(--s3)"/>
+<text class="lab" x="250" y="79">WaitOnAddress（正常轮）</text>
+<rect x="425" y="70" width="14" height="10" rx="2" fill="var(--hi)"/>
+<text class="lab" x="445" y="79">WaitOnAddress（单轮异常尖刺）</text>
+<line class="div" x1="504" y1="98" x2="504" y2="290"/>
+<text class="ptitle" x="135" y="110">2 生产 + 4 消费 · 入队到取出延迟（线性）</text>
+<line class="grid" x1="135.0" y1="122" x2="135.0" y2="266"/>
+<text class="tick" x="135.0" y="282" text-anchor="middle">0µs</text>
+<line class="grid" x1="199.0" y1="122" x2="199.0" y2="266"/>
+<text class="tick" x="199.0" y="282" text-anchor="middle">5µs</text>
+<line class="grid" x1="263.0" y1="122" x2="263.0" y2="266"/>
+<text class="tick" x="263.0" y="282" text-anchor="middle">10µs</text>
+<line class="grid" x1="327.0" y1="122" x2="327.0" y2="266"/>
+<text class="tick" x="327.0" y="282" text-anchor="middle">15µs</text>
+<line class="grid" x1="391.0" y1="122" x2="391.0" y2="266"/>
+<text class="tick" x="391.0" y="282" text-anchor="middle">20µs</text>
+<line class="grid" x1="455.0" y1="122" x2="455.0" y2="266"/>
+<text class="tick" x="455.0" y="282" text-anchor="middle">25µs</text>
+<line class="axis" x1="135" y1="122" x2="135" y2="266"/>
+<text class="glabel" x="24" y="156">P50 延迟</text>
+<text class="gsub" x="24" y="173">CV 快一倍</text>
+<rect x="135" y="140" width="19.6" height="16" rx="2.5" fill="var(--s2)" fill-opacity="0.92"/>
+<text class="val" x="160.6" y="152">1.53 µs（CV）</text>
+<rect x="135" y="162" width="39.6" height="16" rx="2.5" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="180.6" y="174">3.09 µs（Event）</text>
+<line class="sep" x1="24" y1="194" x2="455" y2="194"/>
+<text class="glabel" x="24" y="226">P99 延迟</text>
+<text class="gsub" x="24" y="243">Event 低 13%</text>
+<rect x="135" y="210" width="257.3" height="16" rx="2.5" fill="var(--s2)" fill-opacity="0.9"/>
+<text class="val" x="398.3" y="222">20.1 µs</text>
+<rect x="135" y="232" width="224.5" height="16" rx="2.5" fill="var(--s1)" fill-opacity="0.92"/>
+<text class="val" x="365.5" y="244">17.5 µs</text>
+<text class="ptitle" x="640" y="110">1 生产 + 8 消费 · 三次运行 P99（对数）</text>
+<line class="grid" x1="640.0" y1="122" x2="640.0" y2="266"/>
+<text class="tick" x="640.0" y="282" text-anchor="middle">10µs</text>
+<line class="grid" x1="773.3" y1="122" x2="773.3" y2="266"/>
+<text class="tick" x="773.3" y="282" text-anchor="middle">100µs</text>
+<line class="grid" x1="906.7" y1="122" x2="906.7" y2="266"/>
+<text class="tick" x="906.7" y="282" text-anchor="middle">1ms</text>
+<line class="axis" x1="640" y1="122" x2="640" y2="266"/>
+<text class="glabel" x="524" y="148" style="font-weight:500">WaitOnAddress #1</text>
+<rect x="640" y="136" width="276.6" height="16" rx="2.5" fill="var(--hi)" fill-opacity="0.9"/>
+<text class="val-hi" x="922.6" y="148">1.19 ms（25.6x）</text>
+<text class="glabel" x="524" y="182" style="font-weight:500">WaitOnAddress #2</text>
+<rect x="640" y="170" width="88.7" height="16" rx="2.5" fill="var(--s3)" fill-opacity="0.9"/>
+<text class="val" x="734.7" y="182">46.3 µs（中位数）</text>
+<text class="glabel" x="524" y="216" style="font-weight:500">WaitOnAddress #3</text>
+<rect x="640" y="204" width="87.5" height="16" rx="2.5" fill="var(--s3)" fill-opacity="0.9"/>
+<text class="val" x="733.5" y="216">45.3 µs</text>
+<text class="glabel" x="524" y="250" style="font-weight:500">Event（3 次均为）</text>
+<rect x="640" y="238" width="87.1" height="16" rx="2.5" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="733.1" y="250">~45 µs</text>
+</svg>

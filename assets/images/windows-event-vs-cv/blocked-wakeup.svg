@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="232" viewBox="0 0 1018 232" role="img" aria-label="图 4  纯内核阻塞唤醒对比：单对线程 P50 与 64 对超订 P999">
+<style>
+svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+      --s1:#257de0; --s5:#7c8594; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+        --s1:#338ced; --s5:#8b95a5; }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.ptitle { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.glabel { fill: var(--ink); font-size: 12.5px; font-weight: 500; }
+.val { fill: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+.win1 { fill: var(--s1); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tick { font-variant-numeric: tabular-nums; font-size: 11px; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.div { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 3; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1018" height="232" rx="8"/>
+<text class="title" x="24" y="32">图 4  纯内核阻塞唤醒：单对线程 P50 vs 64 对超订 P999（3 次中位数）</text>
+<text class="sub" x="24" y="52">两者均不自旋。单对线程真挂起后两条内核路径只差 0.25µs；128 线程挤在 16 核上时，两者尾延迟都进入毫秒级且拉开 33%</text>
+<line class="div" x1="504" y1="74" x2="504" y2="212"/>
+<text class="ptitle" x="140" y="90">单对线程 · 阻塞后唤醒 P50（µs）</text>
+<line class="grid" x1="140.0" y1="104" x2="140.0" y2="192"/>
+<text class="tick" x="140.0" y="208" text-anchor="middle">0µs</text>
+<line class="grid" x1="218.8" y1="104" x2="218.8" y2="192"/>
+<text class="tick" x="218.8" y="208" text-anchor="middle">5µs</text>
+<line class="grid" x1="297.5" y1="104" x2="297.5" y2="192"/>
+<text class="tick" x="297.5" y="208" text-anchor="middle">10µs</text>
+<line class="grid" x1="376.3" y1="104" x2="376.3" y2="192"/>
+<text class="tick" x="376.3" y="208" text-anchor="middle">15µs</text>
+<line class="grid" x1="455.0" y1="104" x2="455.0" y2="192"/>
+<text class="tick" x="455.0" y="208" text-anchor="middle">20µs</text>
+<line class="axis" x1="140" y1="104" x2="140" y2="192"/>
+<text class="glabel" x="24" y="132">Event</text>
+<rect x="140" y="117" width="214.7" height="22" rx="3" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="362.7" y="133">13.63 µs</text>
+<text class="glabel" x="24" y="172">alert 对照</text>
+<rect x="140" y="157" width="210.7" height="22" rx="3" fill="var(--s5)" fill-opacity="0.88"/>
+<text class="val" x="358.7" y="173">13.38 µs（差 1.9%）</text>
+<text class="ptitle" x="625" y="90">64 对线程（128 线程超订）· 唤醒 P999（ms）</text>
+<line class="grid" x1="625.0" y1="104" x2="625.0" y2="192"/>
+<text class="tick" x="625.0" y="208" text-anchor="middle">0ms</text>
+<line class="grid" x1="707.5" y1="104" x2="707.5" y2="192"/>
+<text class="tick" x="707.5" y="208" text-anchor="middle">2.5ms</text>
+<line class="grid" x1="790.0" y1="104" x2="790.0" y2="192"/>
+<text class="tick" x="790.0" y="208" text-anchor="middle">5ms</text>
+<line class="grid" x1="872.5" y1="104" x2="872.5" y2="192"/>
+<text class="tick" x="872.5" y="208" text-anchor="middle">7.5ms</text>
+<line class="grid" x1="955.0" y1="104" x2="955.0" y2="192"/>
+<text class="tick" x="955.0" y="208" text-anchor="middle">10ms</text>
+<line class="axis" x1="625" y1="104" x2="625" y2="192"/>
+<text class="glabel" x="524" y="132">Event</text>
+<rect x="625" y="117" width="202.3" height="22" rx="3" fill="var(--s1)" fill-opacity="0.92"/>
+<text class="win1" x="835.3" y="133">6.13 ms</text>
+<text class="glabel" x="524" y="172">alert 对照</text>
+<rect x="625" y="157" width="269.3" height="22" rx="3" fill="var(--s5)" fill-opacity="0.88"/>
+<text class="val" x="902.3" y="173">8.16 ms（+33%）</text>
+</svg>

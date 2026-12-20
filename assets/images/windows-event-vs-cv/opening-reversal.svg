@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1018" height="232" viewBox="0 0 1018 232" role="img" aria-label="图 1  同一台机器上的反转：双线程乒乓 CV 快 41 倍，64 线程广播 Event 快 2.9 倍">
+<style>
+svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+      --s1:#257de0; --s2:#f47230; }
+@media (prefers-color-scheme: dark) {
+  svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+        --s1:#338ced; --s2:#e76624; }
+}
+text { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; fill: var(--ink2); font-size: 12px; }
+.title { fill: var(--ink); font-size: 16px; font-weight: 600; }
+.sub { fill: var(--ink2); font-size: 12.5px; }
+.ptitle { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.glabel { fill: var(--ink); font-size: 12.5px; font-weight: 500; }
+.val { fill: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+.win1 { fill: var(--s1); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.win2 { fill: var(--s2); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tick { font-variant-numeric: tabular-nums; font-size: 11px; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.axis { stroke: var(--axis); stroke-width: 1; }
+.div { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 3; }
+.bg { fill: var(--surface); }
+</style>
+<rect class="bg" width="1018" height="232" rx="8"/>
+<text class="title" x="24" y="32">图 1  同一台机器上的反转：短交接 vs 大规模广播（P50，越短越好）</text>
+<text class="sub" x="24" y="52">左：一对线程立即乒乓（对数刻度）；右：64 个等待线程同时广播，最后一个线程返回（线性刻度）</text>
+<line class="div" x1="504" y1="74" x2="504" y2="212"/>
+<text class="ptitle" x="135" y="90">双线程立即乒乓（对数刻度）</text>
+<line class="grid" x1="135.0" y1="104" x2="135.0" y2="192"/>
+<text class="tick" x="135.0" y="208" text-anchor="middle">100ns</text>
+<line class="grid" x1="243.3" y1="104" x2="243.3" y2="192"/>
+<text class="tick" x="243.3" y="208" text-anchor="middle">1µs</text>
+<line class="grid" x1="351.7" y1="104" x2="351.7" y2="192"/>
+<text class="tick" x="351.7" y="208" text-anchor="middle">10µs</text>
+<line class="grid" x1="460.0" y1="104" x2="460.0" y2="192"/>
+<text class="tick" x="460.0" y="208" text-anchor="middle">100µs</text>
+<line class="axis" x1="135" y1="104" x2="135" y2="192"/>
+<text class="glabel" x="24" y="132">自动重置 Event</text>
+<rect x="135" y="117" width="264.7" height="22" rx="3" fill="var(--s1)" fill-opacity="0.9"/>
+<text class="val" x="407.7" y="133">27.8 µs</text>
+<text class="glabel" x="24" y="172">CV + mutex</text>
+<rect x="135" y="157" width="89.9" height="22" rx="3" fill="var(--s2)" fill-opacity="0.92"/>
+<text class="win2" x="232.9" y="173">676 ns（快 41 倍）</text>
+<text class="ptitle" x="625" y="90">64 线程广播 · 最后一个返回（线性刻度）</text>
+<line class="grid" x1="625.0" y1="104" x2="625.0" y2="192"/>
+<text class="tick" x="625.0" y="208" text-anchor="middle">0µs</text>
+<line class="grid" x1="710.0" y1="104" x2="710.0" y2="192"/>
+<text class="tick" x="710.0" y="208" text-anchor="middle">150µs</text>
+<line class="grid" x1="795.0" y1="104" x2="795.0" y2="192"/>
+<text class="tick" x="795.0" y="208" text-anchor="middle">300µs</text>
+<line class="grid" x1="880.0" y1="104" x2="880.0" y2="192"/>
+<text class="tick" x="880.0" y="208" text-anchor="middle">450µs</text>
+<line class="grid" x1="965.0" y1="104" x2="965.0" y2="192"/>
+<text class="tick" x="965.0" y="208" text-anchor="middle">600µs</text>
+<line class="axis" x1="625" y1="104" x2="625" y2="192"/>
+<text class="glabel" x="524" y="132">手动重置 Event</text>
+<rect x="625" y="117" width="88.8" height="22" rx="3" fill="var(--s1)" fill-opacity="0.92"/>
+<text class="win1" x="721.8" y="133">156.7 µs（快 2.9 倍）</text>
+<text class="glabel" x="524" y="172">CV notify_all</text>
+<rect x="625" y="157" width="258.8" height="22" rx="3" fill="var(--s2)" fill-opacity="0.9"/>
+<text class="val" x="891.8" y="173">456.7 µs</text>
+</svg>

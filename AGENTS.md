@@ -46,6 +46,7 @@ summary: ""        # Optional custom summary
 ## Common Commands
 
 - Local preview (including drafts): `hugo server -D`
+- LAN preview for remote devices / T3 Preview panel: `hugo server -D --bind 0.0.0.0 --port 1313 --baseURL http://192.168.31.9:1313/ --appendPort=false` (saved in T3 project script **Preview Blog (LAN)**)
 - Production build check: `hugo --gc --minify`
 - Clone with theme submodule: `git submodule update --init --recursive`
 
@@ -61,6 +62,8 @@ summary: ""        # Optional custom summary
 
 ## Writing Style Guide (Wizmann Voice)
 
+> **First Principle — Respect Readers' Attention (珍惜读者的注意力)**: Human attention is as scarce as an LLM context window. Every section, chart, and sentence must earn its place: lead with the takeaway (总分结构), let visuals carry comparisons instead of text walls or redundant tables, never recite numbers that are already clearly labeled on the adjacent chart, and cut any setup, repetition, or disclaimer that does not directly help the reader make sense of the conclusion.
+
 All new posts and AI-assisted drafts/rewrites **must** follow Wizmann's authentic technical writing style (modeled on classic posts such as `paxos-raft-pecifica[0..2].md`, `azure-storage-made-simple.md`, `bw-tree.md`, `paper-wisckey.md`, `bbr-intro.md`, `raft-lab-mit-6.824.md`, and `cpp-type-erasure-and-std-function.md`).
 
 ### Core Voice & Tone
@@ -73,7 +76,9 @@ All new posts and AI-assisted drafts/rewrites **must** follow Wizmann's authenti
 
 ### Structure & Formatting Rules
 
-- **Paragraphs over bullet walls**: Explain ideas in connected paragraphs. Use bullet/numbered lists only for genuine enumerations or step-by-step procedures.
+- **Visual-first & conclusion-first structure (总分结构，respect reader attention)**: Treat human readers' attention as just as scarce and valuable as an AI's context window—most readers scan the opening takeaway and figures first, and only read deeper when hooked. Open each section with the core conclusion and key condition up front, follow immediately with a clean, self-contained chart (SVG/diagram) that delivers the takeaway at a glance, and put drill-down details below—never bury critical context mid-paragraph inside parentheticals or after long setup prose. Move bulky multi-row benchmark tables or long prototype listings into an appendix.
+- **Strict local context & logical relevance (factually true ≠ worth saying here)**: Human working memory is narrow and follows a tight logical chain, so factual correctness alone is never enough to include a sentence or metric. Cut anything that breaks the local reasoning thread or violates human communication intuition—for example, do not plot or cite raw total CPU cores when throughput differs by 28x (show per-op CPU instead), do not dump 3 identical raw run numbers (`343.0 / 343.1 / 343.3 ns`), and do not mix benchmark-methodology disclaimers ("3-run medians can hide outliers") into a table column meant for API/engineering pitfalls of a specific workload.
+- **Short, breathable paragraphs over bullet walls**: Write 1–3 crisp sentences per paragraph (one idea per paragraph, as in `bbr-intro.md` and `azure-storage-made-simple.md`); avoid stuffing 3–4 clauses into a 200-character mega-paragraph chained with `：` / `；` / `——`. Use bullet/numbered lists only for genuine enumerations or step-by-step procedures.
 - **No bold-lead-in lists**: Avoid turning sections into `- **核心概念**：一句话解释` bullet templates. Limit **bold** strictly to genuine emphasis (at most 1–2 per section, never every sentence).
 - **No fake code blocks**: Use fenced code blocks only for real code, CLI commands, configs, wire formats, or clear ASCII state/structure diagrams—never wrap ordinary Chinese prose summaries or bullet points in ` ```text `.
 - **Minimal horizontal rules & zero decorative emojis**: Do not insert `---` between every heading. Do not use decorative emojis (`⚠️`, `✅`, `❌`, `👉`, `🔗`) as list bullets or section adornments.
@@ -87,6 +92,7 @@ All new posts and AI-assisted drafts/rewrites **must** follow Wizmann's authenti
 Write as a human engineer assuming the reader actively dislikes AI-generated prose—keep the tone understated and hide any performative "smart/alpha AI" cadence so the post reads indistinguishably from hand-written engineering notes.
 
 - **Performative / try-hard "clever AI" tone**: Avoid theatrical narration, self-media buzzwords, and overly slick punchlines ("吊打", "破案了", "银弹", "翻车", "个人秀", "主场", "画风突变", "代价惨烈", "把 XX 打穿", "红利", "小彩蛋", "盯着看两秒"). State measurements, code behavior, and caveats plainly without hyping them up.
+- **No defensive "lawyer/audit" hedging ("免责腔")**: Do not tack a disclaimer onto every observation listing what it *doesn't* prove ("不代表……", "不足以证明……", "不等于证明……", "不能直接外推成……"), and do not end the post with an apologetic wall of limitations repeating what was already stated in the setup. Readers want your engineering judgment and what the data *does* show; state test conditions once where relevant, then draw clear conclusions under those conditions.
 - **No gratuitous trivia or symbol name-dropping**: Explain underlying mechanisms qualitatively at the level needed to understand the engineering tradeoff. Do not recite historical kernel symbol renames, exact internal filenames, standard paragraph numbers, or 19-digit integer constants just to sound thorough (e.g., skip "WRK `KiWaitTest` → `KiSignalSynchronizationObject`", `[thread.sema.cnt]/8`, or `9223372036854775807` when `PTRDIFF_MAX` suffices).
 - **Staccato one-sentence paragraphs**: Do not chop normal prose into dramatic single-sentence lines (`这不是文字游戏。\n\n错。\n\n它没有。`).
 - **Formulaic antithesis**: Avoid overusing “并非 A，而是 B / 不是 A，而是 B”, “表面上讲的是 X，实际上是 Y”, and “不仅……更……”.
