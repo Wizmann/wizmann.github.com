@@ -1,5 +1,0 @@
-pelican[markdown]
-pelican-render-math
-beautifulsoup4
-ghp-import
-pygments

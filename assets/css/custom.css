@@ -1,0 +1,19 @@
+/* Wider reading column & comfortable CJK typography without touching theme code */
+.container {
+    max-width: 58rem;
+    padding-inline: clamp(1rem, 4vw, 1.5rem);
+}
+
+@media (max-width: 840px) {
+    .container {
+        max-width: 58rem;
+    }
+}
+
+body {
+    line-height: 1.75;
+}
+
+article.post .content pre {
+    border-radius: 0.5rem;
+}
