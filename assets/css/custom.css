@@ -17,3 +17,8 @@ body {
 article.post .content pre {
     border-radius: 0.5rem;
 }
+
+/* Disqus inserts its recommendations separately from the comment thread. */
+#disqus_recommendations {
+    display: none !important;
+}
