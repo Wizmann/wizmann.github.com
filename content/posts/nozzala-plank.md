@@ -10,13 +10,13 @@ math: false
 summary: "用两种 PCB 拼出一把键盘：记录 nozzala plank 的设计、打样和制作。"
 ---
 
-以前做过一把 [ErgoDone](/posts/ergodone/)，不过那次主要是买现成套件回来焊接、组装。这回从 PCB 到外壳都自己画了一遍，打板、打印、焊完，总算做出了一把键盘，叫 nozzala plank。
+以前做过一把 [ErgoDone](/posts/ergodone/)，不过那次主要是买现成套件回来焊接、组装。这回从 PCB 到外壳全自己画了一遍，打板、打印、焊完做出这把 nozzala plank，也算是票友转正了。
 
 ![做好的 nozzala plank 键盘](/images/nozzala-plank/finished-keyboard.webp)
 
 这把键盘说到底是个实验品：手头这颗主控能不能带起一把尺寸和按键数都够日常用的键盘，得拼出来试过才知道。配列选了 Plank 风格的正交布局，不保证顺手。没用过这类键盘的人刚上手大概会觉得很难用，多半得重新适应一阵。
 
-键帽收的是二手的，外壳也是 3D 打印的，能省则省。不过毕竟是第一把从设计到制作全自己动手的键盘，写篇短文留个纪念还是挺值的。
+键帽收的是二手的，外壳也是 3D 打印的，能省则省。放在 AI 时代，画板子、查资料、调固件都多了能搭把手的工具，感觉自己动手做键盘乃至组织团购，都比以前容易上手。作为第一把从头到尾自己过手的键盘，写篇短文留个纪念还是挺值的。
 
 设计阶段的 CAD 装配模型长这样，上面的键帽用来看个布局：
 
@@ -40,11 +40,11 @@ summary: "用两种 PCB 拼出一把键盘：记录 nozzala plank 的设计、�
 
 ## 二极管焊盘
 
-第一版二极管焊盘做得比较小，回流焊之后不太容易看清有没有上锡，碰上翘起来的还得返修。后来我把焊盘往外加长、宽度保持不变，让焊点多露出一点，方便肉眼检查上锡情况，也更容易看出元件有没有立碑。
+第一版二极管焊盘做得比较小，回流焊之后不太容易看清有没有上锡，碰上翘起来的还得返修。后来我把焊盘加长、加宽，让焊点多露出一点，方便肉眼检查上锡情况，也更容易看出元件有没有立碑。
 
-![SOD-323 二极管焊盘加长前后对比及参考尺寸示意图](/images/nozzala-plank/diode-pad-comparison.webp)
+![SOD-323 焊盘尺寸对比：第一版 0.60 × 0.45 mm，修改后 1.00 × 0.60 mm，Diodes Inc. 参考方案 1.35 × 0.65 mm](/images/nozzala-plank/diode-pad-comparison.webp)
 
-改后的长度是我自己选的折中值。SOD-323 的推荐尺寸并不只有一种：[Diodes Inc. 的这份示例](https://assets.rs-online.com/image/upload/v1699542858/Datasheets/89b61dd5ee421ef1e70d8103831fe849.pdf)比我画的更长，[NXP 的回流焊参考](https://datasheet.datasheetarchive.com/originals/crawler/breadboard-adapters.com/ae65ba7dbb46f4d9b017eefce5eea1b9.pdf)则更短。手头的原稿没有第一版的具体长度，图里只示意了加长方向。
+改后的尺寸是我自己选的折中值。SOD-323 的推荐尺寸并不只有一种：[Diodes Inc. 的这份示例](https://assets.rs-online.com/image/upload/v1699542858/Datasheets/89b61dd5ee421ef1e70d8103831fe849.pdf)比我画的更长，[NXP 的回流焊参考](https://datasheet.datasheetarchive.com/originals/crawler/breadboard-adapters.com/ae65ba7dbb46f4d9b017eefce5eea1b9.pdf)则更短。
 
 ## 配列和固件
 
@@ -52,7 +52,7 @@ summary: "用两种 PCB 拼出一把键盘：记录 nozzala plank 的设计、�
 
 选 Vial 主要是图省事。它把键盘定义直接放进固件里，连上客户端就能自动读到，自己做着玩的键盘无须专门注册。换成 VIA 的话，想让客户端自动识别新键盘需要把定义提交到[键盘仓库](https://www.caniusevia.com/docs/specification/)；自用也可以在 Design 页面手动加载 JSON。
 
-协议上，Vial 禁用的是 VIA 里读取实时开关矩阵状态的接口，减少通过这一接口监听按键的风险；动态键位配置依然可以正常读写。修改宏这类敏感操作，还能通过可选的[解锁机制](https://get.vial.today/docs/security.html)来保护。
+协议上，Vial 禁用的是 VIA 里读取实时开关矩阵状态的接口，减少通过这一接口监听按键的风险，动态键位配置依然可以正常读写。修改宏这类敏感操作，还能通过可选的[解锁机制](https://get.vial.today/docs/security.html)来保护。
 
 基础层尽量贴近常规按键习惯：
 
