@@ -42,7 +42,7 @@ summary: "用两种 PCB 拼出一把键盘：记录 nozzala plank 的设计、�
 
 第一版二极管焊盘做得比较小，回流焊之后不太容易看清有没有上锡，碰上翘起来的还得返修。后来我把焊盘加长、加宽，让焊点多露出一点，方便肉眼检查上锡情况，也更容易看出元件有没有立碑。
 
-![SOD-323 焊盘尺寸对比：第一版 0.60 × 0.45 mm，修改后 1.00 × 0.60 mm，Diodes Inc. 参考方案 1.35 × 0.65 mm](/images/nozzala-plank/diode-pad-comparison.webp)
+![SOD-323 焊盘尺寸对比：第一版 0.60 × 0.45 mm，修改后 1.00 × 0.60 mm，Diodes Inc. 参考方案 1.35 × 0.65 mm](/images/nozzala-plank/diode-pad-comparison.webp?v=060x045)
 
 改后的尺寸是我自己选的折中值。SOD-323 的推荐尺寸并不只有一种：[Diodes Inc. 的这份示例](https://assets.rs-online.com/image/upload/v1699542858/Datasheets/89b61dd5ee421ef1e70d8103831fe849.pdf)比我画的更长，[NXP 的回流焊参考](https://datasheet.datasheetarchive.com/originals/crawler/breadboard-adapters.com/ae65ba7dbb46f4d9b017eefce5eea1b9.pdf)则更短。
 
