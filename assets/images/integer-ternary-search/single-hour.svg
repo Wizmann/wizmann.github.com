@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="405" viewBox="0 0 960 405" role="img">
+<rect width="960" height="405" rx="12" fill="#f7f9fc"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#263546">
+<text x="36" y="38" font-size="22" fill="#263546" text-anchor="start" font-weight="bold">看一个小时：GPU 处理量达到需求后，就不会再增加</text>
+<text x="36" y="68" font-size="17" fill="#68788a" text-anchor="start" font-weight="normal">这个小时的请求 dₜ = 30；每个 GPU 每小时最多处理 R = 10</text>
+<line x1="95" y1="280.0" x2="810" y2="280.0" stroke="#dce4ec" stroke-width="1"/>
+<text x="80" y="286.0" font-size="16" fill="#68788a" text-anchor="end" font-weight="normal">0</text>
+<line x1="95" y1="228.0" x2="810" y2="228.0" stroke="#dce4ec" stroke-width="1"/>
+<text x="80" y="234.0" font-size="16" fill="#68788a" text-anchor="end" font-weight="normal">10</text>
+<line x1="95" y1="176.0" x2="810" y2="176.0" stroke="#dce4ec" stroke-width="1"/>
+<text x="80" y="182.0" font-size="16" fill="#68788a" text-anchor="end" font-weight="normal">20</text>
+<line x1="95" y1="124.0" x2="810" y2="124.0" stroke="#dce4ec" stroke-width="1"/>
+<text x="80" y="130.0" font-size="16" fill="#68788a" text-anchor="end" font-weight="normal">30</text>
+<polyline points="130,280.0 255,228.0 380,176.0 505,124.0 630,124.0 755,124.0" fill="none" stroke="#2867aa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="280.0" r="6" fill="#2867aa"/>
+<text x="130" y="266.0" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">0</text>
+<circle cx="255" cy="228.0" r="6" fill="#2867aa"/>
+<text x="255" y="214.0" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">10</text>
+<circle cx="380" cy="176.0" r="6" fill="#2867aa"/>
+<text x="380" y="162.0" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">20</text>
+<circle cx="505" cy="124.0" r="6" fill="#2867aa"/>
+<text x="505" y="110.0" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">30</text>
+<circle cx="630" cy="124.0" r="6" fill="#2867aa"/>
+<text x="630" y="110.0" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">30</text>
+<circle cx="755" cy="124.0" r="6" fill="#2867aa"/>
+<text x="755" y="110.0" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">30</text>
+<text x="130" y="311" font-size="17" fill="#263546" text-anchor="middle" font-weight="normal">0</text>
+<text x="255" y="311" font-size="17" fill="#263546" text-anchor="middle" font-weight="normal">1</text>
+<text x="380" y="311" font-size="17" fill="#263546" text-anchor="middle" font-weight="normal">2</text>
+<text x="505" y="311" font-size="17" fill="#263546" text-anchor="middle" font-weight="normal">3</text>
+<text x="630" y="311" font-size="17" fill="#263546" text-anchor="middle" font-weight="normal">4</text>
+<text x="755" y="311" font-size="17" fill="#263546" text-anchor="middle" font-weight="normal">5</text>
+<text x="825" y="311" font-size="17" fill="#68788a" text-anchor="start" font-weight="normal">GPU 数 k</text>
+<text x="825" y="130" font-size="16" fill="#218269" text-anchor="start" font-weight="normal">需求上限 30</text>
+<text x="28" y="359" font-size="17" fill="#68788a" text-anchor="start" font-weight="normal">每增加一个 GPU</text>
+<text x="192.5" y="359" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">+10</text>
+<text x="317.5" y="359" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">+10</text>
+<text x="442.5" y="359" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">+10</text>
+<text x="567.5" y="359" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">0</text>
+<text x="692.5" y="359" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">0</text>
+<text x="36" y="390" font-size="17" fill="#263546" text-anchor="start" font-weight="normal">前 3 个 GPU 各处理 10 单位；从第 4 个开始，这小时没有剩余请求</text>
+</g></svg>

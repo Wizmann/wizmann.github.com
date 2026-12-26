@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img">
+<rect width="960" height="350" rx="12" fill="#f7f9fc"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#263546">
+<text x="36" y="39" font-size="23" fill="#263546" text-anchor="start" font-weight="bold">连续函数三分：比较三等分点，排除一侧</text>
+<polyline points="95,215 145,168 195,130 245,102 295,86 345,95 395,130" fill="none" stroke="#2867aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="195" y1="95" x2="195" y2="260" stroke="#68788a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="195" cy="130" r="6" fill="#b34747"/>
+<text x="195" y="280" font-size="18" fill="#263546" text-anchor="middle">m₁</text>
+<line x1="295" y1="86" x2="295" y2="260" stroke="#68788a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="295" cy="86" r="6" fill="#b34747"/>
+<text x="295" y="280" font-size="18" fill="#263546" text-anchor="middle">m₂</text>
+<text x="245" y="72" font-size="20" fill="#263546" text-anchor="middle" font-weight="bold">f(m₁) &lt; f(m₂)</text>
+<line x1="95" y1="296" x2="195" y2="296" stroke="#b34747" stroke-width="7"/>
+<line x1="195" y1="296" x2="395" y2="296" stroke="#218269" stroke-width="7"/>
+<text x="245" y="326" font-size="18" fill="#263546" text-anchor="middle">左边不可能有最高点</text>
+<polyline points="570,130 620,95 670,86 720,102 770,130 820,168 870,215" fill="none" stroke="#2867aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="670" y1="86" x2="670" y2="260" stroke="#68788a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="670" cy="86" r="6" fill="#b34747"/>
+<text x="670" y="280" font-size="18" fill="#263546" text-anchor="middle">m₁</text>
+<line x1="770" y1="95" x2="770" y2="260" stroke="#68788a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="770" cy="130" r="6" fill="#b34747"/>
+<text x="770" y="280" font-size="18" fill="#263546" text-anchor="middle">m₂</text>
+<text x="720" y="72" font-size="20" fill="#263546" text-anchor="middle" font-weight="bold">f(m₁) &gt; f(m₂)</text>
+<line x1="570" y1="296" x2="770" y2="296" stroke="#218269" stroke-width="7"/>
+<line x1="770" y1="296" x2="870" y2="296" stroke="#b34747" stroke-width="7"/>
+<text x="720" y="326" font-size="18" fill="#263546" text-anchor="middle">右边不可能有最高点</text>
+</g></svg>

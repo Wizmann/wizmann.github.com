@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="405" viewBox="0 0 960 405" role="img">
+<rect width="960" height="405" rx="12" fill="#f7f9fc"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#263546">
+<text x="36" y="38" font-size="23" fill="#263546" text-anchor="start" font-weight="bold">整数三分的两种情况：相邻差值单调不增</text>
+<text x="36" y="68" font-size="17" fill="#68788a" text-anchor="start">图中数字是 G(k)，Δ(k) = G(k+1) − G(k)；区间 [0, 5] 按代码取 m₁ = 1，m₂ = 4</text>
+<polyline points="52,244 124,178 196,134 268,156 340,178 412,244" fill="none" stroke="#2867aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="52" cy="244" r="5" fill="#2867aa"/>
+<text x="52" y="232" font-size="16" fill="#2867aa" text-anchor="middle">1</text>
+<circle cx="124" cy="178" r="5" fill="#2867aa"/>
+<text x="124" y="166" font-size="16" fill="#2867aa" text-anchor="middle">4</text>
+<circle cx="196" cy="134" r="5" fill="#2867aa"/>
+<text x="196" y="122" font-size="16" fill="#2867aa" text-anchor="middle">6</text>
+<circle cx="268" cy="156" r="5" fill="#2867aa"/>
+<text x="268" y="144" font-size="16" fill="#2867aa" text-anchor="middle">5</text>
+<circle cx="340" cy="178" r="5" fill="#2867aa"/>
+<text x="340" y="166" font-size="16" fill="#2867aa" text-anchor="middle">4</text>
+<circle cx="412" cy="244" r="5" fill="#2867aa"/>
+<text x="412" y="232" font-size="16" fill="#2867aa" text-anchor="middle">1</text>
+<line x1="124" y1="185" x2="124" y2="275" stroke="#68788a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="124" cy="178" r="6" fill="#b34747"/>
+<text x="124" y="294" font-size="18" fill="#263546" text-anchor="middle">m₁</text>
+<line x1="340" y1="185" x2="340" y2="275" stroke="#68788a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="340" cy="178" r="6" fill="#b34747"/>
+<text x="340" y="294" font-size="18" fill="#263546" text-anchor="middle">m₂</text>
+<text x="232.0" y="98" font-size="18" fill="#263546" text-anchor="middle" font-weight="bold">G(m₁) = G(m₂)</text>
+<line x1="52" y1="312" x2="332" y2="312" stroke="#218269" stroke-width="7"/>
+<line x1="340" y1="312" x2="412" y2="312" stroke="#b34747" stroke-width="7"/>
+<text x="232.0" y="350" font-size="17" fill="#263546" text-anchor="middle">Δ(m₂−1) ≤ 0，右边不再上升</text>
+<text x="232.0" y="380" font-size="17" fill="#263546" text-anchor="middle">保留左侧，删掉 m₂ 及其右边</text>
+<polyline points="522,266 594,222 666,178 738,134 810,156 882,200" fill="none" stroke="#2867aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="522" cy="266" r="5" fill="#2867aa"/>
+<text x="522" y="254" font-size="16" fill="#2867aa" text-anchor="middle">0</text>
+<circle cx="594" cy="222" r="5" fill="#2867aa"/>
+<text x="594" y="210" font-size="16" fill="#2867aa" text-anchor="middle">2</text>
+<circle cx="666" cy="178" r="5" fill="#2867aa"/>
+<text x="666" y="166" font-size="16" fill="#2867aa" text-anchor="middle">4</text>
+<circle cx="738" cy="134" r="5" fill="#2867aa"/>
+<text x="738" y="122" font-size="16" fill="#2867aa" text-anchor="middle">6</text>
+<circle cx="810" cy="156" r="5" fill="#2867aa"/>
+<text x="810" y="144" font-size="16" fill="#2867aa" text-anchor="middle">5</text>
+<circle cx="882" cy="200" r="5" fill="#2867aa"/>
+<text x="882" y="188" font-size="16" fill="#2867aa" text-anchor="middle">3</text>
+<line x1="594" y1="229" x2="594" y2="275" stroke="#68788a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="594" cy="222" r="6" fill="#b34747"/>
+<text x="594" y="294" font-size="18" fill="#263546" text-anchor="middle">m₁</text>
+<line x1="810" y1="163" x2="810" y2="275" stroke="#68788a" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="810" cy="156" r="6" fill="#b34747"/>
+<text x="810" y="294" font-size="18" fill="#263546" text-anchor="middle">m₂</text>
+<text x="702.0" y="98" font-size="18" fill="#263546" text-anchor="middle" font-weight="bold">G(m₁) &lt; G(m₂)</text>
+<line x1="522" y1="312" x2="594" y2="312" stroke="#b34747" stroke-width="7"/>
+<line x1="602" y1="312" x2="882" y2="312" stroke="#218269" stroke-width="7"/>
+<text x="702.0" y="350" font-size="17" fill="#263546" text-anchor="middle">Δ(m₁) &gt; 0，左边更低</text>
+<text x="702.0" y="380" font-size="17" fill="#263546" text-anchor="middle">删掉 m₁ 及其左边，保留右侧</text>
+</g></svg>

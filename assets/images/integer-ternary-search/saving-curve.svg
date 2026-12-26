@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img">
+<rect width="960" height="420" rx="12" fill="#f7f9fc"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#263546">
+<text x="36" y="39" font-size="23" fill="#263546" text-anchor="start" font-weight="bold">与全部使用 API 相比，k 个 GPU 节省的费用</text>
+<text x="36" y="70" font-size="17" fill="#68788a" text-anchor="start" font-weight="normal">样例：每小时请求 10 / 10 / 30 / 50；R = 10，a = 5，b = 1</text>
+<line x1="96" y1="276" x2="850" y2="276" stroke="#dce4ec" stroke-width="1"/>
+<text x="78" y="282" font-size="16" fill="#68788a" text-anchor="end" font-weight="normal">0</text>
+<line x1="96" y1="216" x2="850" y2="216" stroke="#dce4ec" stroke-width="1"/>
+<text x="78" y="222" font-size="16" fill="#68788a" text-anchor="end" font-weight="normal">10</text>
+<line x1="96" y1="156" x2="850" y2="156" stroke="#dce4ec" stroke-width="1"/>
+<text x="78" y="162" font-size="16" fill="#68788a" text-anchor="end" font-weight="normal">20</text>
+<polyline points="130,276 262,156 394,156 526,156 658,216 790,276" fill="none" stroke="#2867aa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="130" cy="276" r="6" fill="#2867aa"/>
+<text x="130" y="262" font-size="18" fill="#2867aa" text-anchor="middle" font-weight="bold">0</text>
+<circle cx="262" cy="156" r="6" fill="#2867aa"/>
+<text x="262" y="142" font-size="18" fill="#2867aa" text-anchor="middle" font-weight="bold">20</text>
+<circle cx="394" cy="156" r="6" fill="#2867aa"/>
+<text x="394" y="142" font-size="18" fill="#2867aa" text-anchor="middle" font-weight="bold">20</text>
+<circle cx="526" cy="156" r="6" fill="#2867aa"/>
+<text x="526" y="142" font-size="18" fill="#2867aa" text-anchor="middle" font-weight="bold">20</text>
+<circle cx="658" cy="216" r="6" fill="#2867aa"/>
+<text x="658" y="202" font-size="18" fill="#2867aa" text-anchor="middle" font-weight="bold">10</text>
+<circle cx="790" cy="276" r="6" fill="#2867aa"/>
+<text x="790" y="262" font-size="18" fill="#2867aa" text-anchor="middle" font-weight="bold">0</text>
+<text x="130" y="307" font-size="18" fill="#263546" text-anchor="middle" font-weight="normal">0</text>
+<text x="262" y="307" font-size="18" fill="#263546" text-anchor="middle" font-weight="normal">1</text>
+<text x="394" y="307" font-size="18" fill="#263546" text-anchor="middle" font-weight="normal">2</text>
+<text x="526" y="307" font-size="18" fill="#263546" text-anchor="middle" font-weight="normal">3</text>
+<text x="658" y="307" font-size="18" fill="#263546" text-anchor="middle" font-weight="normal">4</text>
+<text x="790" y="307" font-size="18" fill="#263546" text-anchor="middle" font-weight="normal">5</text>
+<text x="870" y="307" font-size="18" fill="#68788a" text-anchor="start" font-weight="normal">k</text>
+<text x="28" y="355" font-size="17" fill="#68788a">节省额变化</text>
+<text x="196" y="355" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">+20</text>
+<text x="328" y="355" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">0</text>
+<text x="460" y="355" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">0</text>
+<text x="592" y="355" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">−10</text>
+<text x="724" y="355" font-size="17" fill="#2867aa" text-anchor="middle" font-weight="bold">−10</text>
+<text x="36" y="402" font-size="18" fill="#263546" text-anchor="start" font-weight="normal">最高点为 k = 1、2、3；并列时取最小的 k = 1</text>
+</g></svg>
