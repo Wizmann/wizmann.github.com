@@ -1,7 +1,9 @@
 ---
 title: "自己做了一把键盘：nozzala plank"
 date: 2026-12-24T00:00:00+08:00
-slug: "nozzala-plank"
+slug: "nozzala-planck"
+aliases:
+  - "/posts/nozzala-plank/"
 tags:
   - keyboard
   - DIY
@@ -12,7 +14,7 @@ summary: "用两种 10 × 10 cm PCB 拼出一把 64 键键盘：记录 nozzala p
 
 以前做过一把 [ErgoDone](/posts/ergodone/)，不过那次主要是买现成套件回来焊接、组装。这回从 PCB、定位板到外壳全自己画了一遍，打板、打印、焊完做出这把 **nozzala plank**，也算是从客制化票友转正了。
 
-![做好的 nozzala plank 键盘](/images/nozzala-plank/finished-keyboard.webp)
+![做好的 nozzala plank 键盘](/images/nozzala-planck/finished-keyboard.webp)
 
 这把键盘说到底是个实验品：一方面想验证手头这颗 STM32 主控能不能带起一把尺寸和按键数都够日常用的键盘；另一方面想把试错成本压到最低，键帽收了二手的，外壳和定位板全靠 3D 打印，连 PCB 也贴着打板最低价门槛来做拆分。
 
@@ -24,11 +26,11 @@ summary: "用两种 10 × 10 cm PCB 拼出一把 64 键键盘：记录 nozzala p
 
 设计阶段的 CAD 装配模型如下，上面的键帽用来看个布局：
 
-![nozzala plank 的 CAD 装配模型](/images/nozzala-plank/assembled-cad.webp)
+![nozzala plank 的 CAD 装配模型](/images/nozzala-planck/assembled-cad.webp)
 
 实际画图时只做了两种 PCB，按 **A–B–A** 排成三块：A 板负责四列（75.00 × 96.80 mm），B 板负责五列（94.05 × 96.80 mm）并把 2u 空格留给中间。两块板都轻松压在 100 × 100 mm 以内。
 
-![三块 PCB 在底壳中的位置，CAD 装配模型](/images/nozzala-plank/pcb-in-case-cad.webp)
+![三块 PCB 在底壳中的位置，CAD 装配模型](/images/nozzala-planck/pcb-in-case-cad.webp)
 
 左右两块 A 板共用同一份制造文件，焊元件时各取所需就行：左 A 焊上 [STM32F072CBT6](https://www.st.com/resource/en/datasheet/stm32f072cb.pdf) 主控和 Type-C 接口，右 A 只留按键矩阵需要的零件。三块板拼好后，全盘 5 × 13 矩阵仍由左板这颗主控统一扫描。
 
@@ -36,7 +38,7 @@ summary: "用两种 10 × 10 cm PCB 拼出一把 64 键键盘：记录 nozzala p
 
 为了省得一根根徒手弯线，我还用 PETG 打印了个两件套手压弯线模，由带导向槽的底模和圆头压块组成。铜线放上去按到底模肩面，就能压出统一的小拱形，两脚插进板边孔里能先站住，焊好后也能给拼缝留一点松量。
 
-![手压弯线模剖面示意图：将铜线放在底模上，用圆头压块下压成形](/images/nozzala-plank/wire-bending-jig.webp)
+![手压弯线模剖面示意图：将铜线放在底模上，用圆头压块下压成形](/images/nozzala-planck/wire-bending-jig.webp)
 
 ## 避开船壳：整张定位板与受力分析
 
@@ -44,13 +46,13 @@ PCB 拆成三块之后，外壳和固定方式就得绕开常规的**船壳（tr
 
 因此我做了一张跨过 A、B、A 三块板的完整定位板，让所有轴体先卡进同一张网格里，再在定位板四边做出 **16 处小舌头**。装配时三块 PCB 先用螺丝锁在底壳上，放上定位板，最后把上壳扣下来夹住四周的小舌头，靠上下两层壳体压紧固定。
 
-![ABA 定位板 CAD 渲染，四边可见用于夹持的 16 处小舌头](/images/nozzala-plank/plate-cad.webp)
+![ABA 定位板 CAD 渲染，四边可见用于夹持的 16 处小舌头](/images/nozzala-planck/plate-cad.webp)
 
-![上壳压住定位板小舌头并锁入底壳的 CAD 装配示意](/images/nozzala-plank/plate-clamp-cad.webp)
+![上壳压住定位板小舌头并锁入底壳的 CAD 装配示意](/images/nozzala-planck/plate-clamp-cad.webp)
 
 按下一颗键时，力并不会只压在某一个零件上，而是由轴体、定位板小舌头和锁在底壳上的 PCB 一起分散：
 
-![按键力是怎么被分担的：轴体、定位板小舌头和锁在底壳上的 PCB 一起分散受力](/images/nozzala-plank/force-path.webp)
+![按键力是怎么被分担的：轴体、定位板小舌头和锁在底壳上的 PCB 一起分散受力](/images/nozzala-planck/force-path.webp)
 
 按下按键时，轴体里的弹簧和外壳会先吃掉并缓冲一部分力，剩下的力再同时往定位板和 PCB 分开走。传到定位板的那部分顺着四边的小舌头直接导进上下壳里；落到 PCB 上的部分，则靠各自的螺丝固定点分摊给底壳。尤其是靠边角的位置，离小舌头很近，大部分力直接被小舌头接走，下方 PCB 边角也就不用跟着硬扛。
 
@@ -60,7 +62,7 @@ PCB 拆成三块之后，外壳和固定方式就得绕开常规的**船壳（tr
 
 第一版板子焊接时，SOD-323 二极管的焊盘（0.60 × 0.45 mm）做得偏小，上加热台回流之后不太容易肉眼看清有没有吃上锡，碰上一端微翘还得逐个返修。
 
-![SOD-323 焊盘尺寸对比：第一版 0.60 × 0.45 mm，修改后 1.00 × 0.60 mm，Diodes Inc. 参考方案 1.35 × 0.65 mm](/images/nozzala-plank/diode-pad-comparison.webp?v=060x045)
+![SOD-323 焊盘尺寸对比：第一版 0.60 × 0.45 mm，修改后 1.00 × 0.60 mm，Diodes Inc. 参考方案 1.35 × 0.65 mm](/images/nozzala-planck/diode-pad-comparison.webp)
 
 后面的版本把每个焊盘拉到 1.00 × 0.60 mm，同时保持锡膏开口大小不变，让焊点多露出一截方便观察上锡情况，也更容易看出有没有立碑、留出烙铁补焊的位置。这个尺寸是我自己取的折中值，各家手册的参考并不统一：[Diodes Inc. 的示例](https://assets.rs-online.com/image/upload/v1699542858/Datasheets/89b61dd5ee421ef1e70d8103831fe849.pdf)更长，[NXP 的回流焊参考](https://datasheet.datasheetarchive.com/originals/crawler/breadboard-adapters.com/ae65ba7dbb46f4d9b017eefce5eea1b9.pdf)则更短。
 
@@ -78,14 +80,14 @@ PCB 拆成三块之后，外壳和固定方式就得绕开常规的**船壳（tr
 
 基础层尽量贴近常规按键习惯：
 
-![nozzala plank 的基础层键位图](/images/nozzala-plank/base-layer.webp)
+![nozzala plank 的基础层键位图](/images/nozzala-planck/base-layer.webp)
 
 导航层把方向键放在 `H`、`J`、`K`、`L` 的位置，Home、End 和翻页键也一起挪到了这一层：
 
-![nozzala plank 的导航层键位图](/images/nozzala-plank/navigation-layer.webp)
+![nozzala plank 的导航层键位图](/images/nozzala-planck/navigation-layer.webp)
 
 F1 到 F12 则收进了另一层：
 
-![nozzala plank 的功能键层键位图](/images/nozzala-plank/function-layer.webp)
+![nozzala plank 的功能键层键位图](/images/nozzala-planck/function-layer.webp)
 
 三块板接好能正常打字，主控这场小实验也算交差了。至于这套正交配列最后自己能用得多习惯，只能边敲边看了。
