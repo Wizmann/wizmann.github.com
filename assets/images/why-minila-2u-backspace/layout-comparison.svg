@@ -281,9 +281,9 @@
 <text x="657.0" y="627.0" font-size="13.5" font-weight="bold" fill="#145c49" text-anchor="middle">↓</text>
 <rect x="681.5" y="600.5" width="43.0" height="43.0" rx="5" fill="#e3f3ee" stroke="#218269" stroke-width="1.4"/>
 <text x="703.0" y="627.0" font-size="13.5" font-weight="bold" fill="#145c49" text-anchor="middle">→</text>
-<text x="742" y="439" font-size="13.5" fill="#9a4713" font-weight="bold">退格被劈成两半</text>
-<text x="742" y="461" font-size="13" fill="#68788a">易误按到 ~ 键，</text>
-<text x="742" y="480" font-size="13" fill="#68788a">换键帽也更麻烦</text>
+<text x="742" y="439" font-size="13.5" fill="#9a4713" font-weight="bold">退格缩成 1u</text>
+<text x="742" y="461" font-size="13" fill="#68788a">习惯 2u 退格后，</text>
+<text x="742" y="480" font-size="13" fill="#68788a">容易误按左边的 ~</text>
 <text x="36" y="680" font-size="16" font-weight="bold" fill="#263546">3. Minila（2u-backspace，66 键）</text>
 <text x="330" y="680" font-size="13.5" fill="#145c49" font-weight="bold">保住完整 2u Backspace，同时拿到方向键与双拇指切层</text>
 <rect x="37.5" y="691.5" width="43.0" height="43.0" rx="5" fill="#ffffff" stroke="#c8d4e0" stroke-width="1.4"/>

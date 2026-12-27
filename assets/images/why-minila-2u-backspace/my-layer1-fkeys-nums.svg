@@ -2,7 +2,7 @@
 <rect width="960" height="395" rx="12" fill="#f7f9fc"/>
 <g font-family="Microsoft YaHei, Noto Sans CJK SC, Segoe UI, sans-serif" fill="#263546">
 <text x="36" y="38" font-size="22" font-weight="bold" fill="#263546">Layer 1（按住右拇指 MO(1)）：F1–F12 与主行数字</text>
-<text x="36" y="66" font-size="15.5" fill="#68788a">数字行直接变为 F1–F12，同时在 A–; 主行放了一套 1–0，V / B 放上 - 与 =，打数字不用上探</text>
+<text x="36" y="66" font-size="15.5" fill="#68788a">数字行直接变为 F1–F12，同时在 A–; 主行放了一套 1–0，打数字不用上探</text>
 <rect x="91.5" y="93.5" width="49.0" height="49.0" rx="5" fill="#f0f4f8" stroke="#dce4ec" stroke-width="1.4"/>
 <text x="96.5" y="106.0" font-size="10" fill="#aebbc9" text-anchor="start">~</text>
 <rect x="143.5" y="93.5" width="49.0" height="49.0" rx="5" fill="#e4effb" stroke="#2867aa" stroke-width="1.4"/>
@@ -115,14 +115,10 @@
 <text x="252.5" y="262.0" font-size="10" fill="#aebbc9" text-anchor="start">X</text>
 <rect x="299.5" y="249.5" width="49.0" height="49.0" rx="5" fill="#f0f4f8" stroke="#dce4ec" stroke-width="1.4"/>
 <text x="304.5" y="262.0" font-size="10" fill="#aebbc9" text-anchor="start">C</text>
-<rect x="351.5" y="249.5" width="49.0" height="49.0" rx="5" fill="#e3f3ee" stroke="#218269" stroke-width="1.4"/>
-<text x="356.5" y="262.0" font-size="10" fill="#448a78" text-anchor="start">V</text>
-<text x="376.0" y="277.5" font-size="12" font-weight="bold" fill="#145c49" text-anchor="middle">-</text>
-<text x="376.0" y="290.5" font-size="10" fill="#448a78" text-anchor="middle">_</text>
-<rect x="403.5" y="249.5" width="49.0" height="49.0" rx="5" fill="#e3f3ee" stroke="#218269" stroke-width="1.4"/>
-<text x="408.5" y="262.0" font-size="10" fill="#448a78" text-anchor="start">B</text>
-<text x="428.0" y="277.5" font-size="12" font-weight="bold" fill="#145c49" text-anchor="middle">=</text>
-<text x="428.0" y="290.5" font-size="10" fill="#448a78" text-anchor="middle">+</text>
+<rect x="351.5" y="249.5" width="49.0" height="49.0" rx="5" fill="#f0f4f8" stroke="#dce4ec" stroke-width="1.4"/>
+<text x="356.5" y="262.0" font-size="10" fill="#aebbc9" text-anchor="start">V</text>
+<rect x="403.5" y="249.5" width="49.0" height="49.0" rx="5" fill="#f0f4f8" stroke="#dce4ec" stroke-width="1.4"/>
+<text x="408.5" y="262.0" font-size="10" fill="#aebbc9" text-anchor="start">B</text>
 <rect x="455.5" y="249.5" width="49.0" height="49.0" rx="5" fill="#f0f4f8" stroke="#dce4ec" stroke-width="1.4"/>
 <text x="460.5" y="262.0" font-size="10" fill="#aebbc9" text-anchor="start">N</text>
 <rect x="507.5" y="249.5" width="49.0" height="49.0" rx="5" fill="#f0f4f8" stroke="#dce4ec" stroke-width="1.4"/>
