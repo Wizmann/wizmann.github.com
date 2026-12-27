@@ -1,5 +1,5 @@
 ---
-title: "自己做了一把键盘：nozzala plank"
+title: "自己做了一把键盘：nozzala planck"
 date: 2026-12-24T00:00:00+08:00
 slug: "nozzala-planck"
 tags:
@@ -7,12 +7,12 @@ tags:
   - DIY
 draft: false
 math: false
-summary: "用两种 10 × 10 cm PCB 拼出一把 64 键键盘：记录 nozzala plank 的拼板、夹心受力设计、画板与制作。"
+summary: "用两种 10 × 10 cm PCB 拼出一把 64 键键盘：记录 nozzala planck 的拼板、夹心受力设计、画板与制作。"
 ---
 
-以前做过一把 [ErgoDone](/posts/ergodone/)，不过那次主要是买现成套件回来焊接、组装。这回从 PCB、定位板到外壳全自己画了一遍，打板、打印、焊完做出这把 **nozzala plank**，也算是从客制化票友转正了。
+以前做过一把 [ErgoDone](/posts/ergodone/)，不过那次主要是买现成套件回来焊接、组装。这回从 PCB、定位板到外壳全自己画了一遍，打板、打印、焊完做出这把 **nozzala planck**，也算是从客制化票友转正了。
 
-![做好的 nozzala plank 键盘](/images/nozzala-planck/finished-keyboard.webp)
+![做好的 nozzala planck 键盘](/images/nozzala-planck/finished-keyboard.webp)
 
 这把键盘说到底是个实验品：一方面想验证手头这颗 STM32 主控能不能带起一把尺寸和按键数都够日常用的键盘；另一方面想把试错成本压到最低，键帽收了二手的，外壳和定位板全靠 3D 打印，连 PCB 也贴着打板最低价门槛来做拆分。
 
@@ -24,7 +24,7 @@ summary: "用两种 10 × 10 cm PCB 拼出一把 64 键键盘：记录 nozzala p
 
 设计阶段的 CAD 装配模型如下，上面的键帽用来看个布局：
 
-![nozzala plank 的 CAD 装配模型](/images/nozzala-planck/assembled-cad.webp)
+![nozzala planck 的 CAD 装配模型](/images/nozzala-planck/assembled-cad.webp)
 
 实际画图时只做了两种 PCB，按 **A–B–A** 排成三块：A 板负责四列（75.00 × 96.80 mm），B 板负责五列（94.05 × 96.80 mm）并把 2u 空格留给中间。两块板都轻松压在 100 × 100 mm 以内。
 
@@ -78,14 +78,14 @@ PCB 拆成三块之后，外壳和固定方式就得绕开常规的**船壳（tr
 
 基础层尽量贴近常规按键习惯：
 
-![nozzala plank 的基础层键位图](/images/nozzala-planck/base-layer.webp)
+![nozzala planck 的基础层键位图](/images/nozzala-planck/base-layer.webp)
 
 导航层把方向键放在 `H`、`J`、`K`、`L` 的位置，Home、End 和翻页键也一起挪到了这一层：
 
-![nozzala plank 的导航层键位图](/images/nozzala-planck/navigation-layer.webp)
+![nozzala planck 的导航层键位图](/images/nozzala-planck/navigation-layer.webp)
 
 F1 到 F12 则收进了另一层：
 
-![nozzala plank 的功能键层键位图](/images/nozzala-planck/function-layer.webp)
+![nozzala planck 的功能键层键位图](/images/nozzala-planck/function-layer.webp)
 
 三块板接好能正常打字，主控这场小实验也算交差了。至于这套正交配列最后自己能用得多习惯，只能边敲边看了。
