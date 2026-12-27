@@ -2,8 +2,6 @@
 title: "自己做了一把键盘：nozzala plank"
 date: 2026-12-24T00:00:00+08:00
 slug: "nozzala-planck"
-aliases:
-  - "/posts/nozzala-plank/"
 tags:
   - keyboard
   - DIY
